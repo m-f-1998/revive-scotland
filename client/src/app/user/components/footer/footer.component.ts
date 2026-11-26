@@ -6,6 +6,7 @@ import { version } from "@revive/package.json"
 import { ToastrService } from "@m-f-1998/ngx-toastr"
 import { AuthService } from "@app/services/auth.service"
 import { IconComponent } from "@app/icon/icon.component"
+import { FACEBOOK_URL, INSTAGRAM_URL } from "@app/shared/social"
 
 @Component ( {
   selector: "app-footer",
@@ -18,6 +19,8 @@ export class FooterComponent {
   public currentYear = new Date ( ).getFullYear ( )
   public me = "https://matthewfrankland.co.uk/"
   public version = version
+  public readonly instagramUrl = INSTAGRAM_URL
+  public readonly facebookUrl = FACEBOOK_URL
 
   public readonly modalSvc: ModalService = inject ( ModalService )
   public readonly dateSvc: DatesService = inject ( DatesService )

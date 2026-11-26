@@ -75,11 +75,17 @@ export const router: FastifyPluginAsync = async app => {
         return rep.status ( 400 ).send ( "Bad Request" )
       }
 
-      // Check if image or mp4
-      // Only allow mp4, jpg, jpeg, png, webp, avif
+      // Stream audio and video. Images are resized below.
       const ext = filename.split ( "." ).pop ( )?.toLowerCase ( )
+      const streamedType = ext === "mp4"
+        ? "video/mp4"
+        : ext === "mp3"
+          ? "audio/mpeg"
+          : ext === "m4a"
+            ? "audio/mp4"
+            : null
 
-      if ( ext === "mp4" ) {
+      if ( streamedType ) {
         const fileSize = ( await stat ( inputPath ) ).size
         const range = req.headers.range
 
@@ -96,14 +102,13 @@ export const router: FastifyPluginAsync = async app => {
 
           const file = createReadStream ( inputPath, { start, end } )
 
-          // In Fastify, use .header( ) and return the stream directly
           return rep
             .code ( 206 )
             .headers ( {
               "content-range": `bytes ${start}-${end}/${fileSize}`,
               "accept-ranges": "bytes",
               "content-length": chunkSize,
-              "content-type": "video/mp4"
+              "content-type": streamedType
             } )
             .send ( file )
         } else {
@@ -112,8 +117,9 @@ export const router: FastifyPluginAsync = async app => {
           return rep
             .code ( 200 )
             .headers ( {
+              "accept-ranges": "bytes",
               "content-length": fileSize,
-              "content-type": "video/mp4"
+              "content-type": streamedType
             } )
             .send ( file )
         }

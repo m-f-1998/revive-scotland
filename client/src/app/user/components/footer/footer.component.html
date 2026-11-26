@@ -1,5 +1,16 @@
 <footer>
   <div class="border-t border-gray-300 dark:border-slate-700 bg-gray-100 dark:bg-slate-900 text-center px-4 py-4">
+    <div class="flex items-center justify-center gap-3 mb-3">
+      <a [href]="instagramUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-slate-400 hover:text-primary transition-colors" aria-label="Instagram">
+        <app-icon icon="instagram" />
+        Instagram
+      </a>
+      <span class="text-gray-300 dark:text-slate-600" aria-hidden="true">|</span>
+      <a [href]="facebookUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-slate-400 hover:text-primary transition-colors" aria-label="Facebook">
+        <app-icon icon="facebook" />
+        Facebook
+      </a>
+    </div>
     <div class="text-sm text-gray-500 dark:text-slate-400 space-y-1">
       <div>
         <a (click)="goToAdmin()"

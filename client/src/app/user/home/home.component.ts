@@ -12,6 +12,7 @@ import { ReviveWeekendsComponent } from "../components/revive-weekends/revive-we
 import { NextEventComponent } from "../components/next-event/next-event.component"
 import { ImageSliderComponent } from "../components/image-slider/image-slider.component"
 import { NavbarComponent } from "../components/navbar/navbar.component"
+import { PrayerBannerComponent } from "../thirty-three-days/prayer-banner.component"
 
 @Component ( {
   selector: "app-home",
@@ -28,7 +29,8 @@ import { NavbarComponent } from "../components/navbar/navbar.component"
     FooterComponent,
     ReviveWeekendsComponent,
     NextEventComponent,
-    NavbarComponent
+    NavbarComponent,
+    PrayerBannerComponent
   ],
   templateUrl: "./home.component.html",
   changeDetection: ChangeDetectionStrategy.OnPush

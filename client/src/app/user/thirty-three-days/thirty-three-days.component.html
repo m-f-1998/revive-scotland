@@ -1,0 +1,313 @@
+<div class="flex flex-col min-h-screen">
+  <app-navbar />
+
+  <section class="relative overflow-hidden text-white">
+    <img
+      [src]="prayerSrc"
+      [srcset]="prayerSrcset"
+      sizes="100vw"
+      alt="People praying in a candlelit Catholic church"
+      class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/75 to-black/55"></div>
+    <div class="relative z-10 max-w-screen-xl mx-auto px-6 pt-16 pb-16 lg:pt-20 lg:pb-20 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_20rem] gap-10 lg:gap-16 items-center">
+      <img
+        [src]="cardSrc"
+        [srcset]="cardSrcset"
+        sizes="(max-width: 1024px) 18rem, 20rem"
+        width="720"
+        height="1280"
+        alt="Our Lady in prayer beside a map of Scotland, for the 33 days of consecration"
+        class="order-first lg:order-last w-full max-w-xs mx-auto rounded-2xl shadow-2xl"
+      />
+      <div>
+        <p class="text-serif text-primary-light text-lg mb-3">Advent and Christmas</p>
+        <h1 class="text-4xl sm:text-6xl font-bold max-w-4xl mb-4">33 Days of Prayer for Scotland</h1>
+        <p class="text-lg sm:text-xl leading-relaxed max-w-2xl opacity-95 mb-3">
+          A spiritual pilgrimage for the renewal of the Catholic faith. Thirty-three churches. One Rosary. Wherever you live.
+        </p>
+        <p class="text-sm uppercase tracking-wider opacity-80 mb-8">{{ range }}</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#join" class="btn-primary rounded-full px-6 py-2.5">How to pray with us</a>
+          <a [href]="instagramUrl" target="_blank" rel="noopener noreferrer" class="btn-outline-light rounded-full px-6 py-2.5">
+            <app-icon icon="instagram" />
+            Instagram
+          </a>
+          <a [href]="facebookUrl" target="_blank" rel="noopener noreferrer" class="btn-outline-light rounded-full px-6 py-2.5">
+            <app-icon icon="facebook" />
+            Facebook
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-zinc-200 dark:border-slate-700 bg-white dark:bg-slate-900" aria-live="polite">
+    <div class="max-w-screen-xl mx-auto px-6 py-8 flex items-center gap-6">
+      @if (status.count !== null) {
+        <div class="text-center shrink-0 min-w-24">
+          <p class="text-5xl font-bold text-primary leading-none mb-2">{{ status.count }}</p>
+          <p class="text-xs uppercase tracking-widest text-muted mb-0">{{ status.countLabel }}</p>
+        </div>
+      }
+      <div>
+        <p class="text-serif text-primary mb-1">{{ status.kicker }}</p>
+        <h2 class="text-2xl sm:text-3xl mb-0">{{ status.headline }}</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-stone-50 dark:bg-slate-800">
+    <div class="max-w-screen-xl mx-auto px-6 py-16 lg:py-20">
+      <div class="max-w-3xl">
+        <p class="text-serif text-primary mb-2">From Sunday 29 November</p>
+        <h2 class="uppercase tracking-wider mb-6">Come and pray</h2>
+        <div class="space-y-4 text-base leading-relaxed">
+          <p>
+            This consecration has touched many hearts. This year we are doing it again, from Sunday 29 November: through our Facebook and Instagram channels, and alongside a pilgrimage to pray for the renewal of the Catholic faith in Scotland.
+          </p>
+          <p>
+            Please consider renewing your consecration to Mary with us.
+          </p>
+          <p>
+            Each day we visit a different Catholic church in Scotland. We pray the Rosary there, and offer our prayers for the renewal and revival of faith in our nation. The pilgrimage is for anyone with a love for Scotland. You do not have to travel. Pray where you are, and Scotland is gathered in one act of prayer.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="intentions" class="scroll-mt-24 bg-white dark:bg-slate-900">
+    <div class="max-w-screen-xl mx-auto px-6 py-16 lg:py-20">
+      <header class="max-w-2xl mb-10">
+        <p class="text-serif text-primary mb-2">Why we are praying</p>
+        <h2 class="uppercase tracking-wider mb-3">Our three intentions</h2>
+        <p class="text-muted mb-0">The same three intentions, every day of the thirty-three.</p>
+      </header>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        @for (intention of intentions; track intention.title) {
+          <article class="h-full p-8 rounded-2xl border border-zinc-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+            <div class="text-primary mb-5 p-3 rounded-full bg-primary/10 inline-flex">
+              <app-icon [icon]="intention.icon" iconSize="2x" />
+            </div>
+            <h3 class="text-lg font-semibold mb-3">{{ intention.title }}</h3>
+            <p class="text-muted leading-relaxed mb-0">{{ intention.body }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="scroll-mt-24 bg-stone-50 dark:bg-slate-800">
+    <div class="max-w-screen-xl mx-auto px-6 py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+      <div>
+        <p class="text-serif text-primary mb-2">The same shape, every day</p>
+        <h2 class="uppercase tracking-wider mb-4">A short film, then the Rosary</h2>
+        <p class="leading-relaxed mb-8">
+          Each day’s film is about half a minute, and never longer than a minute. Follow it on Facebook and Instagram, then pray. That is the whole pilgrimage.
+        </p>
+        <ol class="grid gap-6 list-none m-0 p-0">
+          @for (step of steps; track step.title; let index = $index) {
+            <li>
+              <button
+                type="button"
+                class="flex gap-4 w-full text-left rounded-2xl p-3 -m-3 transition-colors"
+                [class.bg-white]="selectedStep() === index"
+                [class.dark:bg-slate-900]="selectedStep() === index"
+                [attr.aria-pressed]="selectedStep() === index"
+                (click)="chooseStep(index)"
+              >
+                <span class="shrink-0 w-10 h-10 rounded-full bg-primary/10 text-primary font-semibold flex items-center justify-center">{{ index + 1 }}</span>
+                <span>
+                  <span class="block text-base font-semibold" [class.mb-1]="selectedStep() === index">{{ step.title }}</span>
+                  @if (selectedStep() === index) {
+                    <span class="block text-muted leading-relaxed">{{ step.body }}</span>
+                  }
+                </span>
+              </button>
+            </li>
+          }
+        </ol>
+      </div>
+
+      <div>
+        <p class="text-serif text-primary mb-2">Introduction</p>
+        <h2 class="uppercase tracking-wider mb-4">Watch with us</h2>
+        @if (introVideo) {
+          <video
+            class="w-full max-w-sm mx-auto aspect-[9/16] rounded-2xl bg-black object-contain"
+            controls
+            playsinline
+            preload="metadata"
+            [poster]="posterSrc"
+            [src]="media(introVideo)"
+          >
+            Your browser cannot play this film.
+          </video>
+        } @else if (introAudio) {
+          <div class="rounded-2xl border border-zinc-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 sm:p-8">
+            <img
+              [src]="cardSrc"
+              [srcset]="cardSrcset"
+              sizes="10rem"
+              width="720"
+              height="1280"
+              alt=""
+              class="w-40 mx-auto rounded-xl mb-5"
+            />
+            <audio class="w-full" controls preload="metadata" [src]="media(introAudio)">
+              Your browser cannot play this recording.
+            </audio>
+          </div>
+        }
+        <p class="text-sm text-muted mt-4 mb-0">
+          Daily films run {{ range }}. Pray your Rosary after the film, and make that day’s consecration with us.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="churches" class="scroll-mt-24 bg-white dark:bg-slate-900">
+    <div class="max-w-screen-xl mx-auto px-6 py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-[18rem_minmax(0,1fr)] gap-10 lg:gap-16 items-center">
+      <svg
+        class="w-full max-w-xs mx-auto"
+        [attr.viewBox]="'0 0 ' + scotlandWidth + ' ' + scotlandHeight"
+        role="img"
+        aria-label="Map of Scotland"
+      >
+        <path [attr.d]="scotlandOutline" fill-rule="evenodd" class="fill-primary/35 dark:fill-primary/70" />
+        @for (pin of pins; track pin.day) {
+          <circle [attr.cx]="pin.x" [attr.cy]="pin.y" r="5" class="fill-primary">
+            <title>Day {{ pin.day }} · {{ pin.name }}, {{ pin.place }}</title>
+          </circle>
+        }
+      </svg>
+      <div>
+        <p class="text-serif text-primary mb-2">One church a day</p>
+        <h2 class="uppercase tracking-wider mb-4">Where we are praying</h2>
+        @if (churches.length === 0) {
+          <p class="leading-relaxed mb-0">
+            A different Catholic church in Scotland each day, from Sunday 29 November. Pray where you are. Each church is marked here once it is known.
+          </p>
+        } @else {
+          <ol class="grid gap-4 list-none m-0 p-0">
+            @for (church of churches; track church.day) {
+              <li class="flex gap-4" [id]="'church-' + church.day">
+                <span class="shrink-0 w-10 h-10 rounded-full bg-primary/10 text-primary font-semibold flex items-center justify-center">{{ church.day }}</span>
+                <div>
+                  <h3 class="text-base font-semibold mb-1">{{ church.name }}</h3>
+                  <p class="text-muted mb-0">{{ church.place }}</p>
+                </div>
+              </li>
+            }
+          </ol>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-stone-50 dark:bg-slate-800">
+    <div class="max-w-screen-xl mx-auto px-6 py-16 lg:py-20">
+      <header class="max-w-2xl mb-10">
+        <p class="text-serif text-primary mb-2">From people who have done it</p>
+        <h2 class="uppercase tracking-wider mb-3">A few words</h2>
+        @if (stories.length === 0) {
+          <p class="mb-0">
+            If this consecration has marked you, send a photograph or a few words. A short film, if you would rather speak.
+          </p>
+        } @else {
+          <p class="text-muted mb-0">
+            Photographs, short films, and written lines from people who have made this consecration.
+          </p>
+        }
+      </header>
+
+      @if (stories.length > 0) {
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+          @for (story of stories; track $index) {
+            <figure class="m-0 p-8 rounded-2xl bg-stone-50 dark:bg-slate-800 border border-zinc-200 dark:border-slate-700">
+              @if (story.video) {
+                <video
+                  class="w-full aspect-video rounded-xl mb-6 bg-black"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  [poster]="story.image ? image(story.image, 960) : cardSrc"
+                  [src]="media(story.video)"
+                ></video>
+              } @else if (story.image) {
+                <img
+                  [src]="image(story.image, 960)"
+                  [alt]="story.name"
+                  loading="lazy"
+                  class="w-full h-52 object-cover rounded-xl mb-6"
+                />
+              }
+              @if (story.words) {
+                <blockquote class="text-lg leading-relaxed mb-4">“{{ story.words }}”</blockquote>
+              }
+              <figcaption class="text-sm font-semibold text-muted">{{ story.name }}</figcaption>
+            </figure>
+          }
+        </div>
+      }
+
+      @if (stories.length === 0) {
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+          @for (way of contributions; track way.title) {
+            <a
+              [href]="way.mailto"
+              class="group rounded-2xl border border-zinc-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 hover:border-primary transition-colors"
+            >
+              <span class="mb-4 p-3 rounded-full bg-primary/10 inline-flex group-hover:bg-primary group-hover:text-white transition-colors">
+                <app-icon [icon]="way.icon" iconSize="lg" />
+              </span>
+              <span class="block text-lg font-semibold mb-2">{{ way.title }}</span>
+              <span class="block text-muted leading-relaxed">{{ way.body }}</span>
+            </a>
+          }
+        </div>
+      }
+
+      <button type="button" class="btn-outline-secondary rounded-full px-6 py-2.5" (click)="sharePage()">
+        <app-icon icon="share-nodes" />
+        @if (copied()) {
+          Link copied
+        } @else {
+          Share this page
+        }
+      </button>
+    </div>
+  </section>
+
+  <section class="bg-white dark:bg-slate-700 border-y border-zinc-200 dark:border-slate-600">
+    <div class="max-w-screen-xl mx-auto px-6 py-16 lg:py-20 grid grid-cols-1 sm:grid-cols-[auto_minmax(0,1fr)] gap-8 sm:gap-14 items-center">
+      <figure class="m-0 mx-auto">
+        <img
+          [src]="ladySrc"
+          width="1280"
+          height="1920"
+          alt="Our Lady of Aberdeen, crowned, holding the child, in St Mary's Cathedral, Aberdeen"
+          class="h-80 sm:h-[28rem] w-auto mx-auto rounded-2xl shadow-xl"
+        />
+        <figcaption class="mt-3 text-center text-xs leading-relaxed text-muted">
+          <span class="block">Our Lady of Aberdeen</span>
+          <a class="underline" href="https://commons.wikimedia.org/wiki/File:OLA_St_Mary%27s_Aberdeen.jpg" target="_blank" rel="noopener noreferrer">Ray Oaks</a>
+          ·
+          <a class="underline" href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA</a>
+        </figcaption>
+      </figure>
+      <div>
+        <p class="text-serif text-primary text-lg mb-4">Every film ends with the same prayer</p>
+        <blockquote class="text-4xl sm:text-6xl text-serif leading-tight mb-4">
+          Our Lady, Queen of Scotland, pray for us.
+        </blockquote>
+        <p class="text-lg leading-relaxed max-w-xl mb-0">Say it with us, wherever you are, and Scotland is gathered in one act of prayer.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="mt-auto">
+    <app-footer />
+  </div>
+</div>

@@ -8,6 +8,7 @@ import { InputDialogComponent } from "@app/formly/input-dialog/input-dialog.comp
 import { RecaptchaAction } from "@app/shared/recaptcha-actions"
 import { parseRecaptchaApiError } from "@app/shared/recaptcha-api-error"
 import { RecaptchaExecuteService } from "@app/services/recaptcha-execute.service"
+import { FACEBOOK_URL } from "@app/shared/social"
 
 interface ContactDetails {
   phone: string
@@ -31,6 +32,7 @@ const FALLBACK: ContactDetails = {
 export class ContactComponent implements OnInit {
   public details: WritableSignal<ContactDetails> = signal ( FALLBACK )
   public sending: WritableSignal<boolean> = signal ( false )
+  public readonly facebookUrl = FACEBOOK_URL
 
   private readonly apiSvc: ApiService = inject ( ApiService )
   private readonly formlySvc: FormlyService = inject ( FormlyService )
