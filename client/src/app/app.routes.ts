@@ -19,6 +19,11 @@ export const routes: Routes = [
       import ( "./user/gallery/gallery.component" ).then ( m => m.GalleryComponent )
   },
   {
+    path: "33-days",
+    loadComponent: ( ) =>
+      import ( "./user/thirty-three-days/thirty-three-days.component" ).then ( m => m.ThirtyThreeDaysComponent )
+  },
+  {
     path: "admin",
     redirectTo: "/admin/dashboard",
     pathMatch: "full"
