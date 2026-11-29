@@ -1,3 +1,4 @@
+import { DOCUMENT } from "@angular/common"
 import { ChangeDetectionStrategy, Component, inject, isDevMode, OnInit, signal, WritableSignal } from "@angular/core"
 import { HttpErrorResponse } from "@angular/common/http"
 import { ActivatedRoute, Router } from "@angular/router"
@@ -68,6 +69,7 @@ export class EventsComponent implements OnInit {
   private readonly recaptchaExecuteSvc: RecaptchaExecuteService = inject ( RecaptchaExecuteService )
   private readonly route: ActivatedRoute = inject ( ActivatedRoute )
   private readonly router: Router = inject ( Router )
+  private readonly document = inject ( DOCUMENT )
 
   public ngOnInit ( ) {
     this.quote.set ( pickRandomQuote ( ) )
@@ -254,7 +256,7 @@ export class EventsComponent implements OnInit {
     this.highlightedEventId.set ( eventId )
 
     const scrollToEvent = ( ): void => {
-      document.getElementById ( `event-${eventId}` )?.scrollIntoView ( { behavior: "smooth", block: "center" } )
+      this.document.getElementById ( `event-${eventId}` )?.scrollIntoView ( { behavior: "smooth", block: "center" } )
     }
 
     requestAnimationFrame ( ( ) => {

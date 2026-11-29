@@ -11,7 +11,7 @@ import { AuthService } from "../../services/auth.service"
 import { ToastrService } from "@m-f-1998/ngx-toastr"
 import { AdminFooterComponent } from "../footer/footer.component"
 import { IconComponent } from "../../icon/icon.component"
-import { DatePipe, KeyValuePipe } from "@angular/common"
+import { DOCUMENT, DatePipe, KeyValuePipe } from "@angular/common"
 import { getEventFields } from "./config/event-editor.config"
 import { addDays } from "date-fns"
 import { ModalService } from "../../services/modal.service"
@@ -144,6 +144,7 @@ export class EventEditorComponent implements OnInit {
   private readonly toastrSvc: ToastrService = inject ( ToastrService )
   private readonly modalSvc: ModalService = inject ( ModalService )
   private readonly destroyRef: DestroyRef = inject ( DestroyRef )
+  private readonly document = inject ( DOCUMENT )
   private readonly attachedEventForms = new WeakSet<FormGroup> ( )
 
   public get formEvents ( ) {
@@ -538,7 +539,7 @@ export class EventEditorComponent implements OnInit {
 
     const blob = new Blob ( [ lines.join ( "\n" ) ], { type: "text/csv;charset=utf-8" } )
     const url = URL.createObjectURL ( blob )
-    const a = document.createElement ( "a" )
+    const a = this.document.createElement ( "a" )
     a.href = url
     a.download = `registrations-${this.selectedRegEventId ( ) || "event"}-${new Date ( ).toISOString ( ).slice ( 0, 10 )}.csv`
     a.click ( )

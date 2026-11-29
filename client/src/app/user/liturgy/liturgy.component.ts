@@ -1,3 +1,4 @@
+import { DOCUMENT } from "@angular/common"
 import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal, WritableSignal } from "@angular/core"
 import { NavbarComponent } from "../components/navbar/navbar.component"
 import { FooterComponent } from "../components/footer/footer.component"
@@ -55,6 +56,7 @@ export class LiturgyComponent implements OnInit {
     }
   } )
 
+  private readonly document = inject ( DOCUMENT )
   private readonly sanitizer = inject ( DomSanitizer )
 
   public get contentType ( ): typeof ContentType {
@@ -76,22 +78,22 @@ export class LiturgyComponent implements OnInit {
   public openPrayer ( prayer: Prayer ): void {
     this.selectedPrayer.set ( prayer )
     this.showLatin.set ( false )
-    document.body.classList.add ( "overflow-hidden" )
+    this.document.body.classList.add ( "overflow-hidden" )
   }
 
   public openReading ( title: string, content: SafeHtml ): void {
     this.selectedReading.set ( { title, content } )
-    document.body.classList.add ( "overflow-hidden" )
+    this.document.body.classList.add ( "overflow-hidden" )
   }
 
   public closeReading ( ): void {
     this.selectedReading.set ( null )
-    document.body.classList.remove ( "overflow-hidden" )
+    this.document.body.classList.remove ( "overflow-hidden" )
   }
 
   public closePrayer ( ): void {
     this.selectedPrayer.set ( null )
-    document.body.classList.remove ( "overflow-hidden" )
+    this.document.body.classList.remove ( "overflow-hidden" )
   }
 
   public formatCategory ( value: PrayerCategory ): string {

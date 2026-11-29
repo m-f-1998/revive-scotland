@@ -1,3 +1,4 @@
+import { DOCUMENT } from "@angular/common"
 import { ChangeDetectionStrategy, Component, inject, OnDestroy, OnInit, signal, WritableSignal } from "@angular/core"
 import { Meta, Title } from "@angular/platform-browser"
 import { IconComponent } from "@app/icon/icon.component"
@@ -124,6 +125,7 @@ export class ThirtyThreeDaysComponent implements OnInit, OnDestroy {
   private previousDescription: string | null = null
   private readonly title = inject ( Title )
   private readonly meta = inject ( Meta )
+  private readonly document = inject ( DOCUMENT )
 
   public ngOnInit ( ): void {
     this.previousTitle = this.title.getTitle ( )
@@ -261,6 +263,6 @@ export class ThirtyThreeDaysComponent implements OnInit, OnDestroy {
   }
 
   private lockPage ( locked: boolean ): void {
-    document.body.classList.toggle ( "overflow-hidden", locked )
+    this.document.body?.classList.toggle ( "overflow-hidden", locked )
   }
 }
