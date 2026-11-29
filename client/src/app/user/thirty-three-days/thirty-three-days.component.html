@@ -6,34 +6,60 @@
       [src]="prayerSrc"
       [srcset]="prayerSrcset"
       sizes="100vw"
-      alt="People praying in a candlelit Catholic church"
+      alt="Revive Scotland together on the shore, with the name written in the sand"
       class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
     />
-    <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/75 to-black/55"></div>
-    <div class="relative z-10 max-w-screen-xl mx-auto px-6 pt-16 pb-16 lg:pt-20 lg:pb-20 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_20rem] gap-10 lg:gap-16 items-center">
-      <img
-        [src]="cardSrc"
-        [srcset]="cardSrcset"
-        sizes="(max-width: 1024px) 18rem, 20rem"
-        width="720"
-        height="1280"
-        alt="Our Lady in prayer beside a map of Scotland, for the 33 days of consecration"
-        class="order-first lg:order-last w-full max-w-xs mx-auto rounded-2xl shadow-2xl"
-      />
+    <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/75 to-black/80 lg:bg-gradient-to-r lg:from-black/85 lg:via-black/70 lg:to-black/35"></div>
+    <div class="relative z-10 max-w-screen-xl mx-auto px-5 sm:px-6 pt-12 pb-12 lg:pt-16 lg:pb-16 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_28rem] gap-8 lg:gap-12 items-center">
+      @if (bannerPrayers; as prayers) {
+        @if (prayers.image; as path) {
+          <figure class="order-last w-full m-0">
+            <div class="overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/20">
+              <a [href]="prayers.url" target="_blank" rel="noopener noreferrer" class="block">
+                <img
+                  [src]="image(path, 1200)"
+                  [srcset]="imageSrcset(path)"
+                  sizes="(max-width: 1024px) 100vw, 28rem"
+                  [alt]="prayers.imageAlt ?? 'The consecration for today'"
+                  width="2000"
+                  height="1414"
+                  class="block w-full h-auto"
+                />
+              </a>
+              <figcaption class="grid gap-2 p-3 sm:grid-cols-2 sm:p-4 bg-black/60">
+                <a [href]="prayers.url" target="_blank" rel="noopener noreferrer" class="btn-primary rounded-full px-4 py-2.5 text-center">{{ prayers.label }}</a>
+                @if (prayers.alternateUrl) {
+                  <a [href]="prayers.alternateUrl" target="_blank" rel="noopener noreferrer" class="btn-outline-light rounded-full px-4 py-2.5 text-center">{{ prayers.alternateLabel }}</a>
+                }
+              </figcaption>
+            </div>
+          </figure>
+        }
+      } @else {
+        <img
+          [src]="cardSrc"
+          [srcset]="cardSrcset"
+          sizes="(max-width: 1024px) 24rem, 28rem"
+          width="720"
+          height="1280"
+          alt="Our Lady in prayer beside a map of Scotland, for the 33 days of consecration"
+          class="order-last w-full max-w-sm mx-auto lg:max-w-none rounded-2xl shadow-2xl"
+        />
+      }
       <div>
         <p class="text-serif text-primary-light text-lg mb-3">Advent and Christmas</p>
-        <h1 class="text-4xl sm:text-6xl font-bold max-w-4xl mb-4">33 Days of Prayer for Scotland</h1>
+        <h1 class="text-4xl sm:text-6xl font-bold max-w-4xl mb-4 text-balance">33 Days of Prayer for Scotland</h1>
         <p class="text-lg sm:text-xl leading-relaxed max-w-2xl opacity-95 mb-3">
           A spiritual pilgrimage for the renewal of the Catholic faith. Thirty-three churches. One Rosary. Wherever you live.
         </p>
         <p class="text-sm uppercase tracking-wider opacity-80 mb-8">{{ range }}</p>
-        <div class="flex flex-wrap gap-3">
-          <a href="#join" class="btn-primary rounded-full px-6 py-2.5">How to pray with us</a>
-          <a [href]="instagramUrl" target="_blank" rel="noopener noreferrer" class="btn-outline-light rounded-full px-6 py-2.5">
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href="#join" class="btn-primary rounded-full px-6 py-3 sm:py-2.5 text-center">How to pray with us</a>
+          <a [href]="instagramUrl" target="_blank" rel="noopener noreferrer" class="btn-outline-light rounded-full px-6 py-3 sm:py-2.5 text-center">
             <app-icon icon="instagram" />
             Instagram
           </a>
-          <a [href]="facebookUrl" target="_blank" rel="noopener noreferrer" class="btn-outline-light rounded-full px-6 py-2.5">
+          <a [href]="facebookUrl" target="_blank" rel="noopener noreferrer" class="btn-outline-light rounded-full px-6 py-3 sm:py-2.5 text-center">
             <app-icon icon="facebook" />
             Facebook
           </a>
@@ -43,22 +69,22 @@
   </section>
 
   <section class="border-b border-zinc-200 dark:border-slate-700 bg-white dark:bg-slate-900" aria-live="polite">
-    <div class="max-w-screen-xl mx-auto px-6 py-8 flex items-center gap-6">
+    <div class="max-w-screen-xl mx-auto px-5 sm:px-6 py-6 sm:py-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
       @if (status.count !== null) {
-        <div class="text-center shrink-0 min-w-24">
-          <p class="text-5xl font-bold text-primary leading-none mb-2">{{ status.count }}</p>
+        <div class="flex items-baseline gap-3 sm:block sm:text-center sm:shrink-0 sm:min-w-24">
+          <p class="text-4xl sm:text-5xl font-bold text-primary leading-none sm:mb-2">{{ status.count }}</p>
           <p class="text-xs uppercase tracking-widest text-muted mb-0">{{ status.countLabel }}</p>
         </div>
       }
-      <div>
+      <div class="min-w-0">
         <p class="text-serif text-primary mb-1">{{ status.kicker }}</p>
-        <h2 class="text-2xl sm:text-3xl mb-0">{{ status.headline }}</h2>
+        <h2 class="text-2xl sm:text-3xl mb-0 text-balance">{{ status.headline }}</h2>
       </div>
     </div>
   </section>
 
   <section class="bg-stone-50 dark:bg-slate-800">
-    <div class="max-w-screen-xl mx-auto px-6 py-16 lg:py-20">
+    <div class="max-w-screen-xl mx-auto px-5 sm:px-6 py-12 lg:py-20">
       <div class="max-w-3xl">
         <p class="text-serif text-primary mb-2">From Sunday 29 November</p>
         <h2 class="uppercase tracking-wider mb-6">Come and pray</h2>
@@ -78,15 +104,15 @@
   </section>
 
   <section id="intentions" class="scroll-mt-24 bg-white dark:bg-slate-900">
-    <div class="max-w-screen-xl mx-auto px-6 py-16 lg:py-20">
-      <header class="max-w-2xl mb-10">
+    <div class="max-w-screen-xl mx-auto px-5 sm:px-6 py-12 lg:py-20">
+      <header class="max-w-2xl mb-8 lg:mb-10">
         <p class="text-serif text-primary mb-2">Why we are praying</p>
         <h2 class="uppercase tracking-wider mb-3">Our three intentions</h2>
         <p class="text-muted mb-0">The same three intentions, every day of the thirty-three.</p>
       </header>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         @for (intention of intentions; track intention.title) {
-          <article class="h-full p-8 rounded-2xl border border-zinc-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+          <article class="h-full p-6 sm:p-8 rounded-2xl border border-zinc-200 dark:border-slate-700 bg-white dark:bg-slate-800">
             <div class="text-primary mb-5 p-3 rounded-full bg-primary/10 inline-flex">
               <app-icon [icon]="intention.icon" iconSize="2x" />
             </div>
@@ -98,91 +124,29 @@
     </div>
   </section>
 
-  <section id="join" class="scroll-mt-24 bg-stone-50 dark:bg-slate-800">
-    <div class="max-w-screen-xl mx-auto px-6 py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-      <div>
-        <p class="text-serif text-primary mb-2">The same shape, every day</p>
-        <h2 class="uppercase tracking-wider mb-4">A short film, then the Rosary</h2>
-        <p class="leading-relaxed mb-8">
-          Each day’s film is about half a minute, and never longer than a minute. Follow it on Facebook and Instagram, then pray. That is the whole pilgrimage.
-        </p>
-        <ol class="grid gap-6 list-none m-0 p-0">
-          @for (step of steps; track step.title; let index = $index) {
-            <li>
-              <button
-                type="button"
-                class="flex gap-4 w-full text-left rounded-2xl p-3 -m-3 transition-colors"
-                [class.bg-white]="selectedStep() === index"
-                [class.dark:bg-slate-900]="selectedStep() === index"
-                [attr.aria-pressed]="selectedStep() === index"
-                (click)="chooseStep(index)"
-              >
-                <span class="shrink-0 w-10 h-10 rounded-full bg-primary/10 text-primary font-semibold flex items-center justify-center">{{ index + 1 }}</span>
-                <span>
-                  <span class="block text-base font-semibold" [class.mb-1]="selectedStep() === index">{{ step.title }}</span>
-                  @if (selectedStep() === index) {
-                    <span class="block text-muted leading-relaxed">{{ step.body }}</span>
-                  }
-                </span>
-              </button>
-            </li>
-          }
-        </ol>
-      </div>
-
-      <div>
-        <p class="text-serif text-primary mb-2">Introduction</p>
-        <h2 class="uppercase tracking-wider mb-4">Watch with us</h2>
-        @if (introVideo) {
-          <video
-            class="w-full max-w-sm mx-auto aspect-[9/16] rounded-2xl bg-black object-contain"
-            controls
-            playsinline
-            preload="metadata"
-            [poster]="posterSrc"
-            [src]="media(introVideo)"
-          >
-            Your browser cannot play this film.
-          </video>
-        } @else if (introAudio) {
-          <div class="rounded-2xl border border-zinc-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 sm:p-8">
-            <img
-              [src]="cardSrc"
-              [srcset]="cardSrcset"
-              sizes="10rem"
-              width="720"
-              height="1280"
-              alt=""
-              class="w-40 mx-auto rounded-xl mb-5"
-            />
-            <audio class="w-full" controls preload="metadata" [src]="media(introAudio)">
-              Your browser cannot play this recording.
-            </audio>
-          </div>
-        }
-        <p class="text-sm text-muted mt-4 mb-0">
-          Daily films run {{ range }}. Pray your Rosary after the film, and make that day’s consecration with us.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section id="churches" class="scroll-mt-24 bg-white dark:bg-slate-900">
-    <div class="max-w-screen-xl mx-auto px-6 py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-[18rem_minmax(0,1fr)] gap-10 lg:gap-16 items-center">
+  <section id="churches" class="scroll-mt-24 bg-stone-50 dark:bg-slate-800">
+    <div class="max-w-screen-xl mx-auto px-5 sm:px-6 py-12 lg:py-20 grid grid-cols-[minmax(0,1fr)_6.5rem] gap-x-4 gap-y-6 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-x-16 lg:gap-y-4 lg:items-center">
       <svg
-        class="w-full max-w-xs mx-auto"
+        class="col-start-2 row-start-1 w-full lg:col-start-1 lg:row-span-2 lg:max-w-xs lg:justify-self-center"
         [attr.viewBox]="'0 0 ' + scotlandWidth + ' ' + scotlandHeight"
         role="img"
         aria-label="Map of Scotland"
       >
         <path [attr.d]="scotlandOutline" fill-rule="evenodd" class="fill-primary/35 dark:fill-primary/70" />
         @for (pin of pins; track pin.day) {
-          <circle [attr.cx]="pin.x" [attr.cy]="pin.y" r="5" class="fill-primary">
+          <g class="cursor-pointer" (click)="chooseChurch(pin.day)">
+            <circle [attr.cx]="pin.x" [attr.cy]="pin.y" r="18" class="fill-transparent" />
+            <circle [attr.cx]="pin.x" [attr.cy]="pin.y" [attr.r]="arrowDay() === pin.day ? 7 : 5" class="fill-primary" />
             <title>Day {{ pin.day }} · {{ pin.name }}, {{ pin.place }}</title>
-          </circle>
+          </g>
+        }
+        @if (arrowPin(); as pin) {
+          <g class="map-arrow" [attr.transform]="'translate(' + pin.x + ' ' + (pin.y - arrowLift()) + ')'">
+            <path d="M0 -7 L-6 -16 L-2.4 -16 L-2.4 -28 L2.4 -28 L2.4 -16 L6 -16 Z" class="fill-primary stroke-white" stroke-width="1.5" stroke-linejoin="round" />
+          </g>
         }
       </svg>
-      <div>
+      <div class="col-start-1 row-start-1 lg:col-start-2">
         <p class="text-serif text-primary mb-2">One church a day</p>
         <h2 class="uppercase tracking-wider mb-4">Where we are praying</h2>
         @if (churches.length === 0) {
@@ -190,25 +154,87 @@
             A different Catholic church in Scotland each day, from Sunday 29 November. Pray where you are. Each church is marked here once it is known.
           </p>
         } @else {
-          <ol class="grid gap-4 list-none m-0 p-0">
+          <p class="leading-relaxed mb-0">Tap a day to watch its film. The arrow marks that church.</p>
+        }
+      </div>
+      @if (churches.length > 0) {
+        <ol class="col-span-2 lg:col-span-1 lg:col-start-2 grid gap-3 list-none m-0 p-0">
+            @if (introVideo) {
+              <li>
+                <button
+                  type="button"
+                  class="flex items-center gap-4 w-full text-left rounded-2xl p-3 transition-colors hover:bg-white dark:hover:bg-slate-900"
+                  (click)="chooseIntro()"
+                >
+                  <span class="shrink-0 w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+                    <app-icon icon="play-circle" />
+                  </span>
+                  <span class="min-w-0">
+                    <span class="block text-base font-semibold mb-0">Introduction</span>
+                  </span>
+                  <span class="ml-auto text-sm font-medium text-primary">Watch</span>
+                </button>
+              </li>
+            }
             @for (church of churches; track church.day) {
-              <li class="flex gap-4" [id]="'church-' + church.day">
-                <span class="shrink-0 w-10 h-10 rounded-full bg-primary/10 text-primary font-semibold flex items-center justify-center">{{ church.day }}</span>
-                <div>
-                  <h3 class="text-base font-semibold mb-1">{{ church.name }}</h3>
-                  <p class="text-muted mb-0">{{ church.place }}</p>
-                </div>
+              <li [id]="'church-' + church.day">
+                <button
+                  type="button"
+                  class="flex items-center gap-4 w-full text-left rounded-2xl p-3 transition-colors hover:bg-white dark:hover:bg-slate-900"
+                  (click)="chooseChurch(church.day)"
+                >
+                  <span class="shrink-0 w-10 h-10 rounded-full bg-primary/10 text-primary font-semibold flex items-center justify-center">{{ church.day }}</span>
+                  <span class="min-w-0">
+                    <span class="block text-base font-semibold mb-1">
+                      {{ church.name }}
+                      @if (status.day === church.day) {
+                        <span class="text-primary font-medium"> · Today</span>
+                      }
+                    </span>
+                    <span class="block text-muted mb-0">{{ church.place }}</span>
+                  </span>
+                  @if (filmFor(church.day); as film) {
+                    @if (film.video || film.poster) {
+                      <span class="ml-auto text-sm font-medium text-primary">Watch</span>
+                    }
+                  }
+                </button>
               </li>
             }
           </ol>
-        }
+      }
+    </div>
+  </section>
+
+  <section id="join" class="scroll-mt-24 bg-white dark:bg-slate-900">
+    <div class="max-w-screen-xl mx-auto px-5 sm:px-6 py-12 lg:py-20">
+      <div class="max-w-3xl">
+        <p class="text-serif text-primary mb-2">The same shape, every day</p>
+        <h2 class="uppercase tracking-wider mb-4">A short film, then the Rosary</h2>
+        <p class="leading-relaxed mb-8">
+          Each day’s film is about half a minute, and never longer than a minute. Follow it on Facebook and Instagram, then pray. That is the whole pilgrimage.
+        </p>
+        <ol class="grid gap-5 list-none m-0 p-0">
+          @for (step of steps; track step.title; let index = $index) {
+            <li class="flex gap-4">
+              <span class="shrink-0 w-10 h-10 rounded-full bg-primary/10 text-primary font-semibold flex items-center justify-center">{{ index + 1 }}</span>
+              <span>
+                <span class="block text-base font-semibold mb-1">{{ step.title }}</span>
+                <span class="block text-muted leading-relaxed">{{ step.body }}</span>
+              </span>
+            </li>
+          }
+        </ol>
+        <p class="text-sm text-muted mt-8 mb-0">
+          Daily films run {{ range }}. Pray your Rosary after the film, and make that day’s consecration with us.
+        </p>
       </div>
     </div>
   </section>
 
   <section class="bg-stone-50 dark:bg-slate-800">
-    <div class="max-w-screen-xl mx-auto px-6 py-16 lg:py-20">
-      <header class="max-w-2xl mb-10">
+    <div class="max-w-screen-xl mx-auto px-5 sm:px-6 py-12 lg:py-20">
+      <header class="max-w-2xl mb-8 lg:mb-10">
         <p class="text-serif text-primary mb-2">From people who have done it</p>
         <h2 class="uppercase tracking-wider mb-3">A few words</h2>
         @if (stories.length === 0) {
@@ -281,14 +307,16 @@
   </section>
 
   <section class="bg-white dark:bg-slate-700 border-y border-zinc-200 dark:border-slate-600">
-    <div class="max-w-screen-xl mx-auto px-6 py-16 lg:py-20 grid grid-cols-1 sm:grid-cols-[auto_minmax(0,1fr)] gap-8 sm:gap-14 items-center">
+    <div class="max-w-screen-xl mx-auto px-5 sm:px-6 py-12 lg:py-20 grid grid-cols-1 sm:grid-cols-[auto_minmax(0,1fr)] gap-8 sm:gap-14 items-center">
       <figure class="m-0 mx-auto">
         <img
           [src]="ladySrc"
+          [srcset]="ladySrcset"
+          sizes="(max-width: 640px) 11rem, 19rem"
           width="1280"
           height="1920"
           alt="Our Lady of Aberdeen, crowned, holding the child, in St Mary's Cathedral, Aberdeen"
-          class="h-80 sm:h-[28rem] w-auto mx-auto rounded-2xl shadow-xl"
+          class="h-64 sm:h-[28rem] w-auto mx-auto rounded-2xl shadow-xl"
         />
         <figcaption class="mt-3 text-center text-xs leading-relaxed text-muted">
           <span class="block">Our Lady of Aberdeen</span>
@@ -299,7 +327,7 @@
       </figure>
       <div>
         <p class="text-serif text-primary text-lg mb-4">Every film ends with the same prayer</p>
-        <blockquote class="text-4xl sm:text-6xl text-serif leading-tight mb-4">
+        <blockquote class="text-3xl sm:text-5xl lg:text-6xl text-serif leading-tight mb-4 text-balance">
           Our Lady, Queen of Scotland, pray for us.
         </blockquote>
         <p class="text-lg leading-relaxed max-w-xl mb-0">Say it with us, wherever you are, and Scotland is gathered in one act of prayer.</p>
@@ -310,4 +338,62 @@
   <div class="mt-auto">
     <app-footer />
   </div>
+
+  @if (activeFilm(); as film) {
+    <div class="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4 sm:p-8" role="presentation" (click)="closeFilm()">
+      <div
+        class="flex max-h-full max-w-[92vw] flex-col"
+        role="dialog"
+        aria-modal="true"
+        [attr.aria-label]="film.title"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="mb-3 flex items-start justify-between gap-4 text-white">
+          <div class="min-w-0">
+            <p class="mb-0 text-sm uppercase tracking-wider text-white/70">{{ film.kicker }}</p>
+            <p class="mb-0 text-lg font-semibold leading-tight">
+              {{ film.title }}
+              @if (film.place) {
+                <span class="block text-sm font-normal text-white/70">{{ film.place }}</span>
+              }
+            </p>
+          </div>
+          <button type="button" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-3xl leading-none text-white hover:bg-white/15" aria-label="Close" (click)="closeFilm()">×</button>
+        </div>
+        @if (film.video) {
+          <div class="film-frame relative overflow-hidden rounded-2xl bg-black shadow-2xl">
+            <video
+              class="block max-h-[70vh] w-auto max-w-[92vw] [&::-webkit-media-controls-overlay-play-button]:hidden"
+              playsinline
+              preload="metadata"
+              width="540"
+              height="960"
+              [attr.aria-label]="film.title"
+              [attr.controls]="playing() === film.id ? '' : null"
+              [poster]="film.poster ? image(film.poster, 720) : null"
+              [src]="media(film.video)"
+              (ended)="stopFilm(film.id)"
+            ></video>
+            @if (playing() !== film.id) {
+              <button type="button" class="absolute inset-0 flex items-center justify-center bg-black/15" [attr.aria-label]="'Play ' + film.title" autofocus (click)="playFilm($event, film.id)">
+                <span class="flex items-center justify-center w-16 h-16 rounded-full bg-white text-primary shadow-lg">
+                  <svg viewBox="0 0 24 24" class="w-7 h-7 fill-current translate-x-0.5" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z" /></svg>
+                </span>
+              </button>
+            }
+          </div>
+        } @else if (film.poster) {
+          <img
+            [src]="image(film.poster, 720)"
+            [alt]="film.title"
+            width="540"
+            height="960"
+            class="block max-h-[70vh] w-auto max-w-[92vw] rounded-2xl shadow-2xl"
+          />
+        } @else {
+          <p class="text-white mb-0">This day’s film is not up yet.</p>
+        }
+      </div>
+    </div>
+  }
 </div>
