@@ -23,6 +23,9 @@ export const INTRO_AUDIO: string | null = null
 /** Introduction film, assets/img/33-days/introduction.mp4 */
 export const INTRO_VIDEO: string | null = "33-days/introduction.mp4"
 
+/** Still shown until the introduction film plays. assets/img/33-days/introduction-poster.jpg */
+export const INTRO_POSTER = "33-days/introduction-poster.jpg"
+
 export interface PilgrimageStory {
   name: string
   /** Written testimony. Null when the piece is only a picture or a film. */
@@ -46,7 +49,70 @@ export interface PilgrimageChurch {
 }
 
 /** One Catholic church a day. Add a row when that day's church is known. */
-export const CHURCHES: readonly PilgrimageChurch[] = []
+export const CHURCHES: readonly PilgrimageChurch[] = [
+  {
+    day: 1,
+    name: "St Andrew's Cathedral",
+    place: "St Andrews, Fife",
+    lat: 56.3399,
+    lng: -2.7874
+  }
+]
+
+export interface DayFilm {
+  day: number
+  title: string
+  place: string
+  note: string
+  /** Still under assets/img, for example "33-days/day-1.jpg". */
+  poster: string
+  /** Local film under assets/img, for example "33-days/day-1.mp4". Omit when the film is only on Facebook. */
+  video?: string
+  /** The film on Facebook or Instagram. */
+  url: string
+}
+
+/** A film for a day that has been posted. Add a row when that day's film is up. */
+export const DAY_FILMS: readonly DayFilm[] = [
+  {
+    day: 1,
+    title: "St Andrew's Cathedral",
+    place: "St Andrews, Fife",
+    note: "We begin at the ruins, once the heart of the medieval Scottish Church. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-1.jpg",
+    video: "33-days/day-1.mp4",
+    url: "https://www.facebook.com/reel/2193254894598376/"
+  }
+]
+
+export interface DayPrayers {
+  day: number
+  /** The line from the post, for example "Begin your consecration to Mary today." */
+  invitation: string
+  /** The prayers for that day. */
+  url: string
+  label: string
+  /** A simpler version of the same day, when one has been offered. */
+  alternateLabel: string | null
+  alternateUrl: string | null
+  /** Graphic under assets/img. Null when that day has no picture. */
+  image: string | null
+  imageAlt: string | null
+}
+
+/** The prayers for a day that has been posted. Add a row with that day's link. */
+export const DAY_PRAYERS: readonly DayPrayers[] = [
+  {
+    day: 1,
+    invitation: "Begin your consecration to Mary today.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-one",
+    label: "Prayers",
+    alternateLabel: "33 Days to Morning Glory",
+    alternateUrl: "https://thedivinemercy.org/articles/33-days-morning-glory-day-1",
+    image: "33-days/prayers-day-1.jpg",
+    imageAlt: "Our Lady at prayer, for the 33 day consecration beginning today"
+  }
+]
 
 export interface PilgrimageIntention {
   icon: SolidIcon
