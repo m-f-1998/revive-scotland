@@ -11,7 +11,7 @@ import { AuthService } from "../../services/auth.service"
 import { ToastrService } from "@m-f-1998/ngx-toastr"
 import { AdminFooterComponent } from "../footer/footer.component"
 import { IconComponent } from "../../icon/icon.component"
-import { DatePipe } from "@angular/common"
+import { DOCUMENT, DatePipe } from "@angular/common"
 import { dayAfterStart, endDateSyncHooks, getDefaultRegistrationFields, getEventFields, syncEventEndDate } from "./config/event-editor.config"
 import { addDays } from "date-fns"
 import { ModalService } from "../../services/modal.service"
@@ -198,6 +198,7 @@ export class EventEditorComponent implements OnInit {
   private readonly toastrSvc: ToastrService = inject ( ToastrService )
   private readonly modalSvc: ModalService = inject ( ModalService )
   private readonly destroyRef: DestroyRef = inject ( DestroyRef )
+  private readonly document = inject ( DOCUMENT )
   private readonly attachedEventForms = new WeakSet<FormGroup> ( )
   private readonly orgSvc: OrganizationService = inject ( OrganizationService )
 
@@ -522,7 +523,7 @@ export class EventEditorComponent implements OnInit {
     this.dirtyManual.update ( d => ( { ...d, events: true } ) )
     this.toastrSvc.success ( "Draft added. Complete the details, then save." )
     queueMicrotask ( ( ) => {
-      document.getElementById ( "event-card-0" )?.scrollIntoView ( { behavior: "smooth", block: "nearest" } )
+      this.document.getElementById ( "event-card-0" )?.scrollIntoView ( { behavior: "smooth", block: "nearest" } )
     } )
   }
 
@@ -1127,7 +1128,7 @@ export class EventEditorComponent implements OnInit {
 
     const blob = new Blob ( [ lines.join ( "\n" ) ], { type: "text/csv;charset=utf-8" } )
     const url = URL.createObjectURL ( blob )
-    const a = document.createElement ( "a" )
+    const a = this.document.createElement ( "a" )
     a.href = url
     a.download = `registrations-${this.selectedRegEventId ( ) || "event"}-${new Date ( ).toISOString ( ).slice ( 0, 10 )}.csv`
     a.click ( )
@@ -1416,7 +1417,7 @@ export class EventEditorComponent implements OnInit {
     if ( first < 0 ) return
     this.collapsedIndices.delete ( first )
     queueMicrotask ( ( ) => {
-      const card = document.getElementById ( `event-card-${first}` )
+      const card = this.document.getElementById ( `event-card-${first}` )
       card?.scrollIntoView ( { behavior: "smooth", block: "nearest" } )
       const field = card?.querySelector<HTMLElement> ( ".border-red-500, .is-invalid, input, textarea, select" )
       field?.focus ( { preventScroll: true } )

@@ -1,3 +1,4 @@
+import { DOCUMENT } from "@angular/common"
 import { ChangeDetectionStrategy, Component, inject, isDevMode, OnInit, signal, WritableSignal } from "@angular/core"
 import { HttpErrorResponse } from "@angular/common/http"
 import { ActivatedRoute, Router } from "@angular/router"
@@ -80,6 +81,7 @@ export class EventsComponent implements OnInit {
   private readonly recaptchaExecuteSvc: RecaptchaExecuteService = inject ( RecaptchaExecuteService )
   private readonly route: ActivatedRoute = inject ( ActivatedRoute )
   private readonly router: Router = inject ( Router )
+  private readonly document = inject ( DOCUMENT )
   private heightWatchStarted = false
   private heightPaused = false
   private postedHeight = 0
@@ -87,7 +89,7 @@ export class EventsComponent implements OnInit {
   public constructor ( ) {
     const embed = this.route.snapshot.queryParamMap.get ( "embed" ) === "1"
     this.embedMode.set ( embed )
-    if ( embed ) document.documentElement.classList.add ( "booking-embed" )
+    if ( embed ) this.document.documentElement.classList.add ( "booking-embed" )
   }
 
   public ngOnInit ( ) {
@@ -341,7 +343,7 @@ export class EventsComponent implements OnInit {
     this.highlightedEventId.set ( eventId )
 
     const scrollToEvent = ( ): void => {
-      document.getElementById ( `event-${eventId}` )?.scrollIntoView ( { behavior: "smooth", block: "center" } )
+      this.document.getElementById ( `event-${eventId}` )?.scrollIntoView ( { behavior: "smooth", block: "center" } )
     }
 
     requestAnimationFrame ( ( ) => {
@@ -590,7 +592,7 @@ export class EventsComponent implements OnInit {
 
   private focusDialogField ( ): void {
     requestAnimationFrame ( () => {
-      const field = document.querySelector<HTMLElement> (
+      const field = this.document.querySelector<HTMLElement> (
         ".cdk-overlay-container input, .cdk-overlay-container textarea, .cdk-overlay-container select"
       )
       field?.focus ( { preventScroll: true } )
@@ -628,7 +630,7 @@ export class EventsComponent implements OnInit {
 
   private postEmbedHeight ( ): void {
     if ( this.heightPaused || !this.embedMode ( ) || window.parent === window ) return
-    const root = document.querySelector ( ".embed-root" )
+    const root = this.document.querySelector ( ".embed-root" )
     if ( !root ) return
     const height = Math.ceil ( root.getBoundingClientRect ( ).height )
     if ( height < 40 || Math.abs ( height - this.postedHeight ) < 2 ) return
@@ -704,7 +706,7 @@ export class EventsComponent implements OnInit {
 
   private watchEmbedHeight ( ): void {
     if ( this.heightWatchStarted || !this.embedMode ( ) || window.parent === window ) return
-    const root = document.querySelector ( ".embed-root" )
+    const root = this.document.querySelector ( ".embed-root" )
     if ( !root ) return
     this.heightWatchStarted = true
     this.postEmbedHeight ( )

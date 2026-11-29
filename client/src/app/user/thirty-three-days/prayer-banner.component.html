@@ -2,11 +2,13 @@
   <section class="border-y border-zinc-200 dark:border-slate-700 bg-stone-50 dark:bg-slate-900">
     <div class="max-w-screen-xl mx-auto px-6 py-8 flex flex-col sm:flex-row sm:items-center gap-6">
       <img
-        src="/api/img/33-days/consecration-card.jpg?w=360&f=webp"
-        width="720"
-        height="1280"
-        alt="Our Lady in prayer beside a map of Scotland"
-        class="w-28 sm:w-32 rounded-xl shadow-md shrink-0"
+        [src]="imageSrc"
+        [srcset]="imageSrcset"
+        [sizes]="imageSizes"
+        [width]="imageWidth"
+        [height]="imageHeight"
+        [alt]="imageAlt"
+        [class]="(imageWide ? 'w-full sm:w-80' : 'w-36 sm:w-40') + ' h-auto rounded-xl shadow-md shrink-0'"
       />
       <div class="flex-1">
         <p class="text-serif text-primary mb-2">

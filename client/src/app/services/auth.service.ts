@@ -1,3 +1,4 @@
+import { DOCUMENT } from "@angular/common"
 import { inject, Service, InjectionToken, Injector, signal, WritableSignal } from "@angular/core"
 import { ApiService } from "./api.service"
 import { Router } from "@angular/router"
@@ -29,6 +30,7 @@ export class AuthService {
   private readonly apiSvc: ApiService = inject ( ApiService )
   private readonly router: Router = inject ( Router )
   private readonly injector: Injector = inject ( Injector )
+  private readonly document = inject ( DOCUMENT )
 
   private currentUser$: WritableSignal<User | null> = signal ( null )
   private profilePhoto$: WritableSignal<string | null> = signal ( null )
@@ -250,18 +252,19 @@ export class AuthService {
   }
 
   private waitForPageVisible ( ): Promise<void> {
-    if ( typeof document === "undefined" || document.visibilityState === "visible" ) {
+    const page = this.document
+    if ( !( "visibilityState" in page ) || page.visibilityState === "visible" ) {
       return Promise.resolve ( )
     }
 
     return new Promise ( resolve => {
       const onVisible = ( ) => {
-        if ( document.visibilityState === "visible" ) {
-          document.removeEventListener ( "visibilitychange", onVisible )
+        if ( page.visibilityState === "visible" ) {
+          page.removeEventListener ( "visibilitychange", onVisible )
           resolve ( )
         }
       }
-      document.addEventListener ( "visibilitychange", onVisible )
+      page.addEventListener ( "visibilitychange", onVisible )
     } )
   }
 

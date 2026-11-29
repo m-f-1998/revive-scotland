@@ -1,3 +1,4 @@
+import { DOCUMENT } from "@angular/common"
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal, WritableSignal } from "@angular/core"
 import { ApiService } from "@app/services/api.service"
 import { MediaDisplayComponent } from "../media-display/media-display.component"
@@ -24,6 +25,7 @@ export class AdorationMissionsComponent implements OnInit {
   public content: WritableSignal<AdorationContent> = signal ( FALLBACK )
 
   private readonly apiSvc: ApiService = inject ( ApiService )
+  private readonly document = inject ( DOCUMENT )
 
   public ngOnInit ( ): void {
     this.apiSvc.get ( "/api/content/site-content/adoration" ).then ( data => {
@@ -33,6 +35,6 @@ export class AdorationMissionsComponent implements OnInit {
   }
 
   public goToContact ( ): void {
-    document.getElementById ( "contact" )?.scrollIntoView ( { behavior: "smooth" } )
+    this.document.getElementById ( "contact" )?.scrollIntoView ( { behavior: "smooth" } )
   }
 }

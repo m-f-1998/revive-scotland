@@ -1,3 +1,4 @@
+import { DOCUMENT } from "@angular/common"
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal, WritableSignal } from "@angular/core"
 import { NavigationEnd, Router, RouterOutlet } from "@angular/router"
 import { FaConfig } from "@fortawesome/angular-fontawesome"
@@ -25,6 +26,7 @@ export class AppComponent implements OnInit {
 
   public readonly authSvc: AuthService = inject ( AuthService )
   public readonly router: Router = inject ( Router )
+  private readonly document = inject ( DOCUMENT )
   private readonly faConfig: FaConfig = inject ( FaConfig )
   private readonly toastrSvc: ToastrService = inject ( ToastrService )
 
@@ -42,7 +44,7 @@ export class AppComponent implements OnInit {
   }
 
   public onScroll ( ) {
-    const element = document.getElementById ( "scrollTop" )
+    const element = this.document.getElementById ( "scrollTop" )
     if ( window.scrollY >= 1000 ) {
       if ( element ) element.classList.add ( "visible" )
     } else {
@@ -52,7 +54,7 @@ export class AppComponent implements OnInit {
 
   public scrollToTop ( ) {
     requestAnimationFrame ( ( ) => {
-      document.getElementById ( "revivescotland" )?.scrollIntoView ( { behavior: "smooth" } )
+      this.document.getElementById ( "revivescotland" )?.scrollIntoView ( { behavior: "smooth" } )
     } )
   }
 }

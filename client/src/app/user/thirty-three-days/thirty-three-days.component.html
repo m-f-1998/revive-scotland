@@ -172,7 +172,6 @@
                   <span class="min-w-0">
                     <span class="block text-base font-semibold mb-0">Introduction</span>
                   </span>
-                  <span class="ml-auto text-sm font-medium text-primary">Watch</span>
                 </button>
               </li>
             }
@@ -185,18 +184,11 @@
                 >
                   <span class="shrink-0 w-10 h-10 rounded-full bg-primary/10 text-primary font-semibold flex items-center justify-center">{{ church.day }}</span>
                   <span class="min-w-0">
-                    <span class="block text-base font-semibold mb-1">
-                      {{ church.name }}
-                      @if (status.day === church.day) {
-                        <span class="text-primary font-medium"> · Today</span>
-                      }
-                    </span>
+                    <span class="block text-base font-semibold mb-1">{{ church.name }}</span>
                     <span class="block text-muted mb-0">{{ church.place }}</span>
                   </span>
-                  @if (filmFor(church.day); as film) {
-                    @if (film.video || film.poster) {
-                      <span class="ml-auto text-sm font-medium text-primary">Watch</span>
-                    }
+                  @if (arrowDay() === church.day) {
+                    <span class="ml-auto text-sm font-medium text-primary">Watch</span>
                   }
                 </button>
               </li>
