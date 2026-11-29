@@ -24,6 +24,11 @@ interface FeastDay {
 let feastCache: FeastDay | null = null
 let cacheDateKey = ""
 
+const UNIVERSALIS_HEADERS = {
+  "user-agent": "Mozilla/5.0 (compatible; ReviveScotland/1.0; +https://revivescotland.co.uk)",
+  accept: "*/*"
+}
+
 const COLOUR_MAP: Record<string, string> = { g: "Green", w: "White", r: "Red", p: "Purple", v: "Violet" }
 
 const getDateKey = ( ): string => {
@@ -81,6 +86,45 @@ const READING_SANITIZE: sanitizeHtml.IOptions = {
   allowedStyles: { },
 }
 
+interface UniversalisReading {
+  text?: string
+  source?: string
+}
+
+// Some reading strings are `"..." .split(n).join("...")` chains. That is script, not JSON.
+const applySplitJoin = ( encoded: string, chains: string ): string => {
+  let value = JSON.parse ( `"${encoded}"` ) as string
+  const chainRe = /\.split\(([^)]*)\)\s*\.join\("((?:\\.|[^"\\])*)"\)/g
+  let match: RegExpExecArray | null
+  while ( ( match = chainRe.exec ( chains ) ) !== null ) {
+    const rawSep = match [ 1 ].trim ( )
+    const separator = rawSep.startsWith ( "\"" ) ? JSON.parse ( rawSep ) as string : rawSep
+    const joiner = JSON.parse ( `"${match [ 2 ]}"` ) as string
+    value = value.split ( separator ).join ( joiner )
+  }
+  return value
+}
+
+const SPLIT_JOIN_STRING = /"((?:\\.|[^"\\])*)"((?:\s*\.split\([^)]*\)\s*\.join\("(?:\\.|[^"\\])*"\))+)/g
+
+const massReading = (
+  data: Record<string, UniversalisReading | undefined>,
+  key: string
+): UniversalisReading | undefined => data [ key ]
+
+export const parseUniversalisMass = ( text: string ): Record<string, UniversalisReading | undefined> => {
+  const firstParen = text.indexOf ( "(" )
+  const lastParen = text.lastIndexOf ( ")" )
+  if ( firstParen === -1 || lastParen <= firstParen ) {
+    throw new Error ( "Universalis mass payload was not a callback" )
+  }
+  const body = text.slice ( firstParen + 1, lastParen ).trim ( )
+  const jsonish = body.replace ( SPLIT_JOIN_STRING, ( _match, encoded: string, chains: string ) =>
+    JSON.stringify ( applySplitJoin ( encoded, chains ) )
+  )
+  return JSON.parse ( jsonish ) as Record<string, UniversalisReading | undefined>
+}
+
 const cleanReadingHtml = ( html?: string ): string | undefined => {
   if ( !html ) return undefined
 
@@ -113,25 +157,25 @@ const cleanReadingHtml = ( html?: string ): string | undefined => {
 
 const fetchReadings = async ( ): Promise<FeastDay["readings"]> => {
   try {
-    const res = await fetch ( "https://universalis.com/Europe.Scotland/jsonpmass.js" )
-    const text = await res.text ( )
-    const firstParen = text.indexOf ( "(" )
-    const lastParen = text.lastIndexOf ( ")" )
-    if ( firstParen !== -1 && lastParen > firstParen ) {
-      const jsonStr = text.slice ( firstParen + 1, lastParen ).trim ( )
-      const data = JSON.parse ( jsonStr )
+    const res = await fetch ( "https://universalis.com/Europe.Scotland/jsonpmass.js", {
+      headers: UNIVERSALIS_HEADERS
+    } )
+    if ( !res.ok ) return undefined
+    const data = parseUniversalisMass ( await res.text ( ) )
+    const reading = ( key: string ): UniversalisReading | undefined => massReading ( data, key )
+    if ( reading ( "Mass_R1" ) || reading ( "Mass_G" ) ) {
       return {
-        firstReading: cleanReadingHtml ( data.Mass_R1?.text ),
-        firstReadingSource: cleanReadingHtml ( data.Mass_R1?.source ),
-        psalm: cleanReadingHtml ( data.Mass_Ps?.text ),
-        psalmSource: cleanReadingHtml ( data.Mass_Ps?.source ),
-        secondReading: cleanReadingHtml ( data.Mass_R2?.text ),
-        secondReadingSource: cleanReadingHtml ( data.Mass_R2?.source ),
-        gospelAcclamation: cleanReadingHtml ( data.Mass_GA?.text ),
-        gospelAcclamationSource: cleanReadingHtml ( data.Mass_GA?.source ),
-        gospel: cleanReadingHtml ( data.Mass_G?.text ),
-        gospelSource: cleanReadingHtml ( data.Mass_G?.source ),
-        copyright: cleanReadingHtml ( data.copyright?.text )
+        firstReading: cleanReadingHtml ( reading ( "Mass_R1" )?.text ),
+        firstReadingSource: cleanReadingHtml ( reading ( "Mass_R1" )?.source ),
+        psalm: cleanReadingHtml ( reading ( "Mass_Ps" )?.text ),
+        psalmSource: cleanReadingHtml ( reading ( "Mass_Ps" )?.source ),
+        secondReading: cleanReadingHtml ( reading ( "Mass_R2" )?.text ),
+        secondReadingSource: cleanReadingHtml ( reading ( "Mass_R2" )?.source ),
+        gospelAcclamation: cleanReadingHtml ( reading ( "Mass_GA" )?.text ),
+        gospelAcclamationSource: cleanReadingHtml ( reading ( "Mass_GA" )?.source ),
+        gospel: cleanReadingHtml ( reading ( "Mass_G" )?.text ),
+        gospelSource: cleanReadingHtml ( reading ( "Mass_G" )?.source ),
+        copyright: cleanReadingHtml ( reading ( "copyright" )?.text )
       }
     }
   } catch ( error ) {
@@ -149,7 +193,9 @@ export const router: FastifyPluginAsync = async app => {
     }
 
     try {
-      const calendarRes = await fetch ( "https://universalis.com/Europe.Scotland/today/calendar.json" )
+      const calendarRes = await fetch ( "https://universalis.com/Europe.Scotland/today/calendar.json", {
+        headers: UNIVERSALIS_HEADERS
+      } )
       const calendarHtml = await calendarRes.text ( )
 
       const { name, colour } = parseFeastFromHtml ( calendarHtml, dateKey )
@@ -163,8 +209,10 @@ export const router: FastifyPluginAsync = async app => {
         readings
       }
 
-      feastCache = result
-      cacheDateKey = dateKey
+      if ( readings ) {
+        feastCache = result
+        cacheDateKey = dateKey
+      }
 
       return rep.status ( 200 ).send ( result )
     } catch ( error ) {
