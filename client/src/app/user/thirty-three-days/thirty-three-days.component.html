@@ -126,26 +126,56 @@
 
   <section id="churches" class="scroll-mt-24 bg-stone-50 dark:bg-slate-800">
     <div class="max-w-screen-xl mx-auto px-5 sm:px-6 py-12 lg:py-20 grid grid-cols-[minmax(0,1fr)_6.5rem] gap-x-4 gap-y-6 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-x-16 lg:gap-y-4 lg:items-center">
-      <svg
-        class="col-start-2 row-start-1 w-full lg:col-start-1 lg:row-span-2 lg:max-w-xs lg:justify-self-center"
-        [attr.viewBox]="'0 0 ' + scotlandWidth + ' ' + scotlandHeight"
-        role="img"
-        aria-label="Map of Scotland"
-      >
-        <path [attr.d]="scotlandOutline" fill-rule="evenodd" class="fill-primary/35 dark:fill-primary/70" />
-        @for (pin of pins; track pin.day) {
-          <g class="cursor-pointer" (click)="chooseChurch(pin.day)">
-            <circle [attr.cx]="pin.x" [attr.cy]="pin.y" r="18" class="fill-transparent" />
-            <circle [attr.cx]="pin.x" [attr.cy]="pin.y" [attr.r]="arrowDay() === pin.day ? 7 : 5" class="fill-primary" />
-            <title>Day {{ pin.day }} · {{ pin.name }}, {{ pin.place }}</title>
-          </g>
+      <div class="col-start-2 row-start-1 w-full flex flex-col gap-4 lg:col-start-1 lg:row-span-2 lg:max-w-xs lg:justify-self-center">
+        <svg
+          class="w-full"
+          [attr.viewBox]="'0 0 ' + scotlandWidth + ' ' + scotlandHeight"
+          role="img"
+          aria-label="Map of Scotland"
+        >
+          <path [attr.d]="scotlandOutline" fill-rule="evenodd" class="fill-primary/35 dark:fill-primary/70" />
+          @for (pin of scotlandPins; track pin.day) {
+            <g class="cursor-pointer" (click)="chooseChurch(pin.day)">
+              <circle [attr.cx]="pin.x" [attr.cy]="pin.y" r="18" class="fill-transparent" />
+              <circle [attr.cx]="pin.x" [attr.cy]="pin.y" [attr.r]="arrowDay() === pin.day ? 7 : 5" class="fill-primary" />
+              <title>Day {{ pin.day }} · {{ pin.name }}, {{ pin.place }}</title>
+            </g>
+          }
+          @if (arrowPin(); as pin) {
+            @if (!pin.overseas) {
+              <g class="map-arrow" [attr.transform]="'translate(' + pin.x + ' ' + (pin.y - arrowLift()) + ')'">
+                <path d="M0 -7 L-6 -16 L-2.4 -16 L-2.4 -28 L2.4 -28 L2.4 -16 L6 -16 Z" class="fill-primary stroke-white" stroke-width="1.5" stroke-linejoin="round" />
+              </g>
+            }
+          }
+        </svg>
+        @if (overseasPins.length > 0) {
+          <svg
+            class="w-full lg:w-40 lg:self-end"
+            [attr.viewBox]="'0 0 ' + europeWidth + ' ' + europeHeight"
+            role="img"
+            aria-label="Map of Europe showing Scotland and the church of the day beyond it"
+          >
+            <path [attr.d]="europeLand" class="fill-stone-200 dark:fill-slate-600" />
+            <path [attr.d]="scotlandOutline" [attr.transform]="scotlandOnEurope" fill-rule="evenodd" class="fill-primary/35 dark:fill-primary/70" />
+            @for (pin of overseasPins; track pin.day) {
+              <g class="cursor-pointer" (click)="chooseChurch(pin.day)">
+                <circle [attr.cx]="pin.x" [attr.cy]="pin.y" r="18" class="fill-transparent" />
+                <circle [attr.cx]="pin.x" [attr.cy]="pin.y" [attr.r]="arrowDay() === pin.day ? 7 : 5" class="fill-primary" />
+                <text [attr.x]="pin.x - 9" [attr.y]="pin.y + 4" text-anchor="end" font-size="11" class="fill-gray-700 dark:fill-gray-200">{{ pin.place }}</text>
+                <title>Day {{ pin.day }} · {{ pin.name }}, {{ pin.place }}</title>
+              </g>
+            }
+            @if (arrowPin(); as pin) {
+              @if (pin.overseas) {
+                <g class="map-arrow" [attr.transform]="'translate(' + pin.x + ' ' + (pin.y - arrowLift()) + ')'">
+                  <path d="M0 -7 L-6 -16 L-2.4 -16 L-2.4 -28 L2.4 -28 L2.4 -16 L6 -16 Z" class="fill-primary stroke-white" stroke-width="1.5" stroke-linejoin="round" />
+                </g>
+              }
+            }
+          </svg>
         }
-        @if (arrowPin(); as pin) {
-          <g class="map-arrow" [attr.transform]="'translate(' + pin.x + ' ' + (pin.y - arrowLift()) + ')'">
-            <path d="M0 -7 L-6 -16 L-2.4 -16 L-2.4 -28 L2.4 -28 L2.4 -16 L6 -16 Z" class="fill-primary stroke-white" stroke-width="1.5" stroke-linejoin="round" />
-          </g>
-        }
-      </svg>
+      </div>
       <div class="col-start-1 row-start-1 lg:col-start-2">
         <p class="text-serif text-primary mb-2">One church a day</p>
         <h2 class="uppercase tracking-wider mb-4">Where we are praying</h2>

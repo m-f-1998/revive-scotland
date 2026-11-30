@@ -22,6 +22,7 @@ import {
   type DayFilm
 } from "./pilgrimage"
 import { projectOnScotland, SCOTLAND_HEIGHT, SCOTLAND_OUTLINE, SCOTLAND_WIDTH } from "./scotland-outline"
+import { EUROPE_HEIGHT, EUROPE_LAND, EUROPE_WIDTH, isInScotland, projectOnEurope, SCOTLAND_ON_EUROPE } from "./europe-outline"
 
 interface OpenFilm {
   id: string
@@ -69,11 +70,19 @@ export class ThirtyThreeDaysComponent implements OnInit, OnDestroy {
   public readonly churches = CHURCHES
   public readonly pins = CHURCHES.flatMap ( church => {
     if ( church.lat === null || church.lng === null ) return []
-    return [ { ...church, ...projectOnScotland ( church.lat, church.lng ) } ]
+    const overseas = !isInScotland ( church.lat, church.lng )
+    const point = overseas ? projectOnEurope ( church.lat, church.lng ) : projectOnScotland ( church.lat, church.lng )
+    return [ { ...church, ...point, overseas } ]
   } )
+  public readonly scotlandPins = this.pins.filter ( pin => !pin.overseas )
+  public readonly overseasPins = this.pins.filter ( pin => pin.overseas )
   public readonly scotlandOutline = SCOTLAND_OUTLINE
   public readonly scotlandWidth = SCOTLAND_WIDTH
   public readonly scotlandHeight = SCOTLAND_HEIGHT
+  public readonly europeLand = EUROPE_LAND
+  public readonly europeWidth = EUROPE_WIDTH
+  public readonly europeHeight = EUROPE_HEIGHT
+  public readonly scotlandOnEurope = SCOTLAND_ON_EUROPE
   public readonly introVideo = INTRO_VIDEO
   public readonly introPoster = INTRO_POSTER
   public readonly arrowDay: WritableSignal<number | null> = signal ( this.startingDay ( ) )
@@ -207,7 +216,7 @@ export class ThirtyThreeDaysComponent implements OnInit, OnDestroy {
     if ( this.playing ( ) === id ) this.playing.set ( null )
   }
 
-  public arrowPin ( ): { x: number; y: number } | null {
+  public arrowPin ( ): ( typeof this.pins )[number] | null {
     const day = this.arrowDay ( )
     return this.pins.find ( pin => pin.day === day ) ?? null
   }

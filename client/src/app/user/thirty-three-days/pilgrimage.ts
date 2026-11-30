@@ -56,6 +56,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "St Andrews, Fife",
     lat: 56.3399,
     lng: -2.7874
+  },
+  {
+    day: 2,
+    name: "St Andrew of the Valley",
+    place: "Rome, Italy",
+    lat: 41.8966,
+    lng: 12.4744
   }
 ]
 
@@ -68,8 +75,8 @@ export interface DayFilm {
   poster: string
   /** Local film under assets/img, for example "33-days/day-1.mp4". Omit when the film is only on Facebook. */
   video?: string
-  /** The film on Facebook or Instagram. */
-  url: string
+  /** The film on Facebook or Instagram. Omit until the post is up. */
+  url?: string
 }
 
 /** A film for a day that has been posted. Add a row when that day's film is up. */
@@ -82,6 +89,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     poster: "33-days/day-1.jpg",
     video: "33-days/day-1.mp4",
     url: "https://www.facebook.com/reel/2193254894598376/"
+  },
+  {
+    day: 2,
+    title: "St Andrew of the Valley",
+    place: "Rome, Italy",
+    note: "Today we pray at St Andrew of the Valley in Rome. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-2.jpg",
+    video: "33-days/day-2.mp4"
   }
 ]
 
