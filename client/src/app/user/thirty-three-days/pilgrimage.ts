@@ -63,6 +63,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Rome, Italy",
     lat: 41.8966,
     lng: 12.4744
+  },
+  {
+    day: 3,
+    name: "St Joseph's Catholic Church",
+    place: "Woodside, Aberdeen",
+    lat: 57.1688,
+    lng: -2.1229
   }
 ]
 
@@ -97,6 +104,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at St Andrew of the Valley in Rome. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-2.jpg",
     video: "33-days/day-2.mp4"
+  },
+  {
+    day: 3,
+    title: "St Joseph's Catholic Church",
+    place: "Woodside, Aberdeen",
+    note: "Today we pray at St Joseph's in Woodside, Aberdeen. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-3.jpg",
+    video: "33-days/day-3.mp4"
   }
 ]
 
