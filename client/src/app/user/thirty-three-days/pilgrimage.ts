@@ -70,6 +70,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Woodside, Aberdeen",
     lat: 57.1688,
     lng: -2.1229
+  },
+  {
+    day: 4,
+    name: "St Columba's",
+    place: "Newington, Edinburgh",
+    lat: 55.9366,
+    lng: -3.1789
   }
 ]
 
@@ -112,6 +119,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at St Joseph's in Woodside, Aberdeen. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-3.jpg",
     video: "33-days/day-3.mp4"
+  },
+  {
+    day: 4,
+    title: "St Columba's",
+    place: "Newington, Edinburgh",
+    note: "Today we pray at St Columba's in Newington, Edinburgh. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-4.jpg",
+    video: "33-days/day-4.mp4"
   }
 ]
 
