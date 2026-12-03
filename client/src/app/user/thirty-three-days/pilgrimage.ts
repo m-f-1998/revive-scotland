@@ -77,6 +77,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Newington, Edinburgh",
     lat: 55.9366,
     lng: -3.1789
+  },
+  {
+    day: 5,
+    name: "Immaculate Conception",
+    place: "Stonehaven",
+    lat: 56.9619,
+    lng: -2.2077
   }
 ]
 
@@ -127,6 +134,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at St Columba's in Newington, Edinburgh. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-4.jpg",
     video: "33-days/day-4.mp4"
+  },
+  {
+    day: 5,
+    title: "Immaculate Conception",
+    place: "Stonehaven",
+    note: "Today we pray at the Immaculate Conception in Stonehaven. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-5.jpg",
+    video: "33-days/day-5.mp4"
   }
 ]
 
