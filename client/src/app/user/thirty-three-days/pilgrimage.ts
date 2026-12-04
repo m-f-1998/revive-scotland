@@ -84,6 +84,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Stonehaven",
     lat: 56.9619,
     lng: -2.2077
+  },
+  {
+    day: 6,
+    name: "St Peter's Catholic Church",
+    place: "Aberdeen",
+    lat: 57.1489,
+    lng: -2.0923
   }
 ]
 
@@ -142,6 +149,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at the Immaculate Conception in Stonehaven. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-5.jpg",
     video: "33-days/day-5.mp4"
+  },
+  {
+    day: 6,
+    title: "St Peter's Catholic Church",
+    place: "Aberdeen",
+    note: "Today we pray at St Peter's in Aberdeen. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-6.jpg",
+    video: "33-days/day-6.mp4"
   }
 ]
 
