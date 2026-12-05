@@ -190,7 +190,11 @@ export interface DayPrayers {
   imageAlt: string | null
 }
 
-/** The prayers for a day that has been posted. Add a row with that day's link. */
+/**
+ * The prayers for a day that has been posted. Add a row for every day, with both links for that day:
+ * the Catholic Company "total-consecration-day-N" page and the 33 Days to Morning Glory "day-N" article.
+ * Check both links match the day number before each daily upload.
+ */
 export const DAY_PRAYERS: readonly DayPrayers[] = [
   {
     day: 1,
@@ -201,6 +205,16 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     alternateUrl: "https://thedivinemercy.org/articles/33-days-morning-glory-day-1",
     image: "33-days/prayers-day-1.jpg",
     imageAlt: "Our Lady at prayer, for the 33 day consecration beginning today"
+  },
+  {
+    day: 7,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-seven",
+    label: "Prayers",
+    alternateLabel: "33 Days to Morning Glory",
+    alternateUrl: "https://thedivinemercy.org/articles/33-days-morning-glory-day-7",
+    image: null,
+    imageAlt: null
   }
 ]
 

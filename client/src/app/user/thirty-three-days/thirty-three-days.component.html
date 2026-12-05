@@ -188,7 +188,7 @@
         }
       </div>
       @if (churches.length > 0) {
-        <ol class="col-span-2 lg:col-span-1 lg:col-start-2 grid gap-3 list-none m-0 p-0 max-h-[28rem] overflow-y-auto overscroll-contain pr-2 lg:max-h-[34rem]">
+        <ol #churchList class="col-span-2 lg:col-span-1 lg:col-start-2 grid gap-3 list-none m-0 p-0 max-h-[28rem] overflow-y-auto overscroll-contain pr-2 lg:max-h-[34rem]">
             @if (introVideo) {
               <li>
                 <button
@@ -233,6 +233,17 @@
       <div class="max-w-3xl">
         <p class="text-serif text-primary mb-2">The same shape, every day</p>
         <h2 class="uppercase tracking-wider mb-4">A short film, then the Rosary</h2>
+        @if (todayPrayers; as prayers) {
+          <div class="mb-8">
+            <p class="text-serif text-primary mb-3">{{ prayers.invitation }}</p>
+            <div class="grid gap-3 sm:flex sm:flex-wrap">
+              <a [href]="prayers.url" target="_blank" rel="noopener noreferrer" class="btn-primary rounded-full px-5 py-3 text-center">{{ prayers.label }}</a>
+              @if (prayers.alternateUrl) {
+                <a [href]="prayers.alternateUrl" target="_blank" rel="noopener noreferrer" class="btn-outline-secondary rounded-full px-5 py-3 text-center">{{ prayers.alternateLabel }}</a>
+              }
+            </div>
+          </div>
+        }
         <p class="leading-relaxed mb-8">
           Each day’s film is about half a minute, and never longer than a minute. Follow it on Facebook and Instagram, then pray. That is the whole pilgrimage.
         </p>
