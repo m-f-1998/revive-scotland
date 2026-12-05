@@ -26,12 +26,6 @@
                   class="block w-full h-auto"
                 />
               </a>
-              <figcaption class="grid gap-2 p-3 sm:grid-cols-2 sm:p-4 bg-black/60">
-                <a [href]="prayers.url" target="_blank" rel="noopener noreferrer" class="btn-primary rounded-full px-4 py-2.5 text-center">{{ prayers.label }}</a>
-                @if (prayers.alternateUrl) {
-                  <a [href]="prayers.alternateUrl" target="_blank" rel="noopener noreferrer" class="btn-outline-light rounded-full px-4 py-2.5 text-center">{{ prayers.alternateLabel }}</a>
-                }
-              </figcaption>
             </div>
           </figure>
         }
@@ -53,8 +47,16 @@
           A spiritual pilgrimage for the renewal of the Catholic faith. Thirty-three churches. One Rosary. Wherever you live.
         </p>
         <p class="text-sm uppercase tracking-wider opacity-80 mb-8">{{ range }}</p>
+        @if (todayPrayers; as prayers) {
+          <p class="text-serif text-primary-light text-lg mb-3">{{ prayers.invitation }}</p>
+        }
         <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a href="#join" class="btn-primary rounded-full px-6 py-3 sm:py-2.5 text-center">How to pray with us</a>
+          @if (todayPrayers; as prayers) {
+            <a [href]="prayers.url" target="_blank" rel="noopener noreferrer" class="btn-primary rounded-full px-6 py-3 sm:py-2.5 text-center">{{ prayers.label }}</a>
+            @if (prayers.alternateUrl) {
+              <a [href]="prayers.alternateUrl" target="_blank" rel="noopener noreferrer" class="btn-info rounded-full px-6 py-3 sm:py-2.5 text-center">{{ prayers.alternateLabel }}</a>
+            }
+          }
           <a [href]="instagramUrl" target="_blank" rel="noopener noreferrer" class="btn-outline-light rounded-full px-6 py-3 sm:py-2.5 text-center">
             <app-icon icon="instagram" />
             Instagram
@@ -233,17 +235,6 @@
       <div class="max-w-3xl">
         <p class="text-serif text-primary mb-2">The same shape, every day</p>
         <h2 class="uppercase tracking-wider mb-4">A short film, then the Rosary</h2>
-        @if (todayPrayers; as prayers) {
-          <div class="mb-8">
-            <p class="text-serif text-primary mb-3">{{ prayers.invitation }}</p>
-            <div class="grid gap-3 sm:flex sm:flex-wrap">
-              <a [href]="prayers.url" target="_blank" rel="noopener noreferrer" class="btn-primary rounded-full px-5 py-3 text-center">{{ prayers.label }}</a>
-              @if (prayers.alternateUrl) {
-                <a [href]="prayers.alternateUrl" target="_blank" rel="noopener noreferrer" class="btn-outline-secondary rounded-full px-5 py-3 text-center">{{ prayers.alternateLabel }}</a>
-              }
-            </div>
-          </div>
-        }
         <p class="leading-relaxed mb-8">
           Each day’s film is about half a minute, and never longer than a minute. Follow it on Facebook and Instagram, then pray. That is the whole pilgrimage.
         </p>
