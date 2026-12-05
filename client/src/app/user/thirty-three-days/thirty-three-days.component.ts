@@ -1,5 +1,5 @@
 import { DOCUMENT } from "@angular/common"
-import { ChangeDetectionStrategy, Component, inject, OnDestroy, OnInit, signal, WritableSignal } from "@angular/core"
+import { afterNextRender, ChangeDetectionStrategy, Component, ElementRef, inject, OnDestroy, OnInit, signal, viewChild, WritableSignal } from "@angular/core"
 import { Meta, Title } from "@angular/platform-browser"
 import { IconComponent } from "@app/icon/icon.component"
 import type { SolidIcon } from "@app/icon/icon.registry"
@@ -115,6 +115,7 @@ export class ThirtyThreeDaysComponent implements OnInit, OnDestroy {
   public readonly copied: WritableSignal<boolean> = signal ( false )
 
   public readonly bannerPrayers = DAY_PRAYERS.find ( prayers => prayers.day === this.status.day && prayers.image ) ?? null
+  public readonly todayPrayers = DAY_PRAYERS.find ( prayers => prayers.day === this.status.day ) ?? null
   public readonly cardSrc = "/api/img/33-days/consecration-card.jpg?w=720&f=webp"
   public readonly cardSrcset = [ 360, 720 ]
     .map ( width => `/api/img/33-days/consecration-card.jpg?w=${width}&f=webp ${width}w` )
@@ -135,6 +136,15 @@ export class ThirtyThreeDaysComponent implements OnInit, OnDestroy {
   private readonly title = inject ( Title )
   private readonly meta = inject ( Meta )
   private readonly document = inject ( DOCUMENT )
+  private readonly churchList = viewChild<ElementRef<HTMLElement>> ( "churchList" )
+
+  public constructor ( ) {
+    // Open the church list at the bottom, where the latest day is.
+    afterNextRender ( ( ) => {
+      const list = this.churchList ( )?.nativeElement
+      if ( list ) list.scrollTop = list.scrollHeight
+    } )
+  }
 
   public ngOnInit ( ): void {
     this.previousTitle = this.title.getTitle ( )
