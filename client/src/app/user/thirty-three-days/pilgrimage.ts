@@ -91,6 +91,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Aberdeen",
     lat: 57.1489,
     lng: -2.0923
+  },
+  {
+    day: 7,
+    name: "St Thomas' Church",
+    place: "Keith",
+    lat: 57.5387,
+    lng: -2.9541
   }
 ]
 
@@ -157,6 +164,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at St Peter's in Aberdeen. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-6.jpg",
     video: "33-days/day-6.mp4"
+  },
+  {
+    day: 7,
+    title: "St Thomas' Church",
+    place: "Keith",
+    note: "Today we pray at St Thomas' in Keith. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-7.jpg",
+    video: "33-days/day-7.mp4"
   }
 ]
 
