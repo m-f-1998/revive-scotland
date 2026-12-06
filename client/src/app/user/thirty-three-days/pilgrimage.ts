@@ -236,8 +236,8 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     invitation: "Pray today's consecration prayers with us.",
     url: "https://www.catholiccompany.com/pages/total-consecration-day-eight",
     label: "Prayers",
-    alternateLabel: "33 Days to Morning Glory",
-    alternateUrl: "https://thedivinemercy.org/articles/33-days-morning-glory-day-8",
+    alternateLabel: null,
+    alternateUrl: null,
     image: null,
     imageAlt: null
   }
