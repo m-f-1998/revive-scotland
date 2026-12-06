@@ -98,6 +98,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Keith",
     lat: 57.5387,
     lng: -2.9541
+  },
+  {
+    day: 8,
+    name: "St Patrick's Church",
+    place: "Edinburgh",
+    lat: 55.9497,
+    lng: -3.1845
   }
 ]
 
@@ -172,6 +179,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at St Thomas' in Keith. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-7.jpg",
     video: "33-days/day-7.mp4"
+  },
+  {
+    day: 8,
+    title: "St Patrick's Church",
+    place: "Edinburgh",
+    note: "Today we pray at St Patrick's in Edinburgh. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-8.jpg",
+    video: "33-days/day-8.mp4"
   }
 ]
 
@@ -213,6 +228,16 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     label: "Prayers",
     alternateLabel: "33 Days to Morning Glory",
     alternateUrl: "https://thedivinemercy.org/articles/33-days-morning-glory-day-7",
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 8,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-eight",
+    label: "Prayers",
+    alternateLabel: "33 Days to Morning Glory",
+    alternateUrl: "https://thedivinemercy.org/articles/33-days-morning-glory-day-8",
     image: null,
     imageAlt: null
   }
