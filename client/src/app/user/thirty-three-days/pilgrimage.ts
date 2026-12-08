@@ -112,6 +112,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Glasgow",
     lat: 55.8555,
     lng: -4.2529
+  },
+  {
+    day: 10,
+    name: "Carfin Grotto",
+    place: "Carfin, North Lanarkshire",
+    lat: 55.8055,
+    lng: -3.9555
   }
 ]
 
@@ -202,6 +209,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at St Andrew's Cathedral in Glasgow. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-9.jpg",
     video: "33-days/day-9.mp4"
+  },
+  {
+    day: 10,
+    title: "Carfin Grotto",
+    place: "Carfin, North Lanarkshire",
+    note: "Today we pray at the Carfin Grotto in North Lanarkshire. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-10.jpg",
+    video: "33-days/day-10.mp4"
   }
 ]
 
@@ -260,6 +275,16 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     day: 9,
     invitation: "Pray today's consecration prayers with us.",
     url: "https://www.catholiccompany.com/pages/total-consecration-day-nine",
+    label: "Prayers",
+    alternateLabel: null,
+    alternateUrl: null,
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 10,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-ten",
     label: "Prayers",
     alternateLabel: null,
     alternateUrl: null,
