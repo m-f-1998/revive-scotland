@@ -119,6 +119,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Carfin, North Lanarkshire",
     lat: 55.8055,
     lng: -3.9555
+  },
+  {
+    day: 11,
+    name: "St Mary's Monastery",
+    place: "Kinnoull, Perth",
+    lat: 56.3948,
+    lng: -3.4098
   }
 ]
 
@@ -217,6 +224,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at the Carfin Grotto in North Lanarkshire. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-10.jpg",
     video: "33-days/day-10.mp4"
+  },
+  {
+    day: 11,
+    title: "St Mary's Monastery",
+    place: "Kinnoull, Perth",
+    note: "Today we pray at St Mary's Monastery in Kinnoull, Perth. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-11.jpg",
+    video: "33-days/day-11.mp4"
   }
 ]
 
@@ -285,6 +300,16 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     day: 10,
     invitation: "Pray today's consecration prayers with us.",
     url: "https://www.catholiccompany.com/pages/total-consecration-day-ten",
+    label: "Prayers",
+    alternateLabel: null,
+    alternateUrl: null,
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 11,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-eleven",
     label: "Prayers",
     alternateLabel: null,
     alternateUrl: null,
