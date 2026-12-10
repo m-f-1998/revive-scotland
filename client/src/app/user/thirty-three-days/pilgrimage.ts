@@ -126,6 +126,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Kinnoull, Perth",
     lat: 56.3948,
     lng: -3.4098
+  },
+  {
+    day: 12,
+    name: "St Mirin's Cathedral",
+    place: "Paisley",
+    lat: 55.8475,
+    lng: -4.4166
   }
 ]
 
@@ -232,6 +239,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at St Mary's Monastery in Kinnoull, Perth. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-11.jpg",
     video: "33-days/day-11.mp4"
+  },
+  {
+    day: 12,
+    title: "St Mirin's Cathedral",
+    place: "Paisley",
+    note: "Today we pray at St Mirin's Cathedral in Paisley. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-12.jpg",
+    video: "33-days/day-12.mp4"
   }
 ]
 
@@ -310,6 +325,16 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     day: 11,
     invitation: "Pray today's consecration prayers with us.",
     url: "https://www.catholiccompany.com/pages/total-consecration-day-eleven",
+    label: "Prayers",
+    alternateLabel: null,
+    alternateUrl: null,
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 12,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-twelve",
     label: "Prayers",
     alternateLabel: null,
     alternateUrl: null,
