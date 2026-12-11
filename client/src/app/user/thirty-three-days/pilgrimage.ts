@@ -133,6 +133,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Paisley",
     lat: 55.8475,
     lng: -4.4166
+  },
+  {
+    day: 13,
+    name: "Erdington Abbey",
+    place: "Birmingham",
+    lat: 52.5284,
+    lng: -1.8362
   }
 ]
 
@@ -247,6 +254,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at St Mirin's Cathedral in Paisley. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-12.jpg",
     video: "33-days/day-12.mp4"
+  },
+  {
+    day: 13,
+    title: "Erdington Abbey",
+    place: "Birmingham",
+    note: "Today we pray at Erdington Abbey in Birmingham. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-13.jpg",
+    video: "33-days/day-13.mp4"
   }
 ]
 
@@ -335,6 +350,16 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     day: 12,
     invitation: "Pray today's consecration prayers with us.",
     url: "https://www.catholiccompany.com/pages/total-consecration-day-twelve",
+    label: "Prayers",
+    alternateLabel: null,
+    alternateUrl: null,
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 13,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-thirteen",
     label: "Prayers",
     alternateLabel: null,
     alternateUrl: null,

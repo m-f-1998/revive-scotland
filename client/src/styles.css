@@ -687,3 +687,92 @@ html.booking-embed .embed-mark img {
   height: 2rem;
   width: auto;
 }
+
+/* 33 Days interactive pilgrimage map */
+.pilgrimage-map .leaflet-container {
+  font-family: inherit;
+  z-index: 0;
+  background-color: #e7e5e4;
+}
+
+.pilgrimage-pin {
+  background: transparent;
+  border: 0;
+}
+
+.pilgrimage-pin-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background-color: #3399ff;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.3);
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pilgrimage-pin-dot:hover {
+  transform: scale(1.12);
+  background-color: #1a7fe8;
+}
+
+.pilgrimage-pin-dot.is-active {
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
+  background-color: #1a7fe8;
+  box-shadow: 0 0 0 4px rgba(51, 153, 255, 0.35), 0 4px 12px rgba(15, 23, 42, 0.4);
+}
+
+.pilgrimage-map .leaflet-control-zoom {
+  border: 0 !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.16) !important;
+  border-radius: 0.75rem !important;
+  overflow: hidden;
+}
+
+.pilgrimage-map .leaflet-control-zoom a {
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+  color: #1f2937 !important;
+  background-color: #ffffff !important;
+  border-color: #e5e7eb !important;
+}
+
+.pilgrimage-map .leaflet-control-attribution {
+  font-size: 10px;
+  background-color: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-color-scheme: dark) {
+  .pilgrimage-map .leaflet-container {
+    background-color: #0f172a;
+  }
+
+  .pilgrimage-map .leaflet-tile-pane {
+    filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+  }
+
+  .pilgrimage-map .leaflet-control-zoom a {
+    color: #f1f5f9 !important;
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+  }
+
+  .pilgrimage-map .leaflet-control-attribution {
+    color: #cbd5e1 !important;
+    background-color: rgba(15, 23, 42, 0.8) !important;
+  }
+
+  .pilgrimage-map .leaflet-control-attribution a {
+    color: #60a5fa !important;
+  }
+}

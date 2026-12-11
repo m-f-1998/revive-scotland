@@ -21,8 +21,7 @@ import {
   STORIES_EMAIL,
   type DayFilm
 } from "./pilgrimage"
-import { projectOnScotland, SCOTLAND_HEIGHT, SCOTLAND_OUTLINE, SCOTLAND_WIDTH } from "./scotland-outline"
-import { EUROPE_HEIGHT, EUROPE_LAND, EUROPE_WIDTH, isInScotland, projectOnEurope, SCOTLAND_ON_EUROPE } from "./europe-outline"
+import { PilgrimageMapComponent } from "./pilgrimage-map.component"
 
 interface OpenFilm {
   id: string
@@ -50,13 +49,8 @@ const contributionMailto = ( kind: string ): string => {
 
 @Component ( {
   selector: "app-thirty-three-days",
-  imports: [ NavbarComponent, FooterComponent, IconComponent ],
+  imports: [ NavbarComponent, FooterComponent, IconComponent, PilgrimageMapComponent ],
   templateUrl: "./thirty-three-days.component.html",
-  styles: `
-    .map-arrow {
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     "(document:keydown.escape)": "closeOnEscape()"
@@ -68,25 +62,9 @@ export class ThirtyThreeDaysComponent implements OnInit, OnDestroy {
   public readonly steps = DAILY_STEPS
   public readonly stories = STORIES
   public readonly churches = CHURCHES
-  public readonly pins = CHURCHES.flatMap ( church => {
-    if ( church.lat === null || church.lng === null ) return []
-    const overseas = !isInScotland ( church.lat, church.lng )
-    const point = overseas ? projectOnEurope ( church.lat, church.lng ) : projectOnScotland ( church.lat, church.lng )
-    return [ { ...church, ...point, overseas } ]
-  } )
-  public readonly scotlandPins = this.pins.filter ( pin => !pin.overseas )
-  public readonly overseasPins = this.pins.filter ( pin => pin.overseas )
-  public readonly scotlandOutline = SCOTLAND_OUTLINE
-  public readonly scotlandWidth = SCOTLAND_WIDTH
-  public readonly scotlandHeight = SCOTLAND_HEIGHT
-  public readonly europeLand = EUROPE_LAND
-  public readonly europeWidth = EUROPE_WIDTH
-  public readonly europeHeight = EUROPE_HEIGHT
-  public readonly scotlandOnEurope = SCOTLAND_ON_EUROPE
   public readonly introVideo = INTRO_VIDEO
   public readonly introPoster = INTRO_POSTER
-  public readonly arrowDay: WritableSignal<number | null> = signal ( this.startingDay ( ) )
-  public readonly arrowLift: WritableSignal<number> = signal ( 40 )
+  public readonly selectedDay: WritableSignal<number | null> = signal ( this.startingDay ( ) )
   public readonly filmModal: WritableSignal<"intro" | number | null> = signal ( null )
   public readonly playing: WritableSignal<string | null> = signal ( null )
   public readonly facebookUrl = FACEBOOK_URL
@@ -130,13 +108,13 @@ export class ThirtyThreeDaysComponent implements OnInit, OnDestroy {
     .join ( ", " )
 
   private copyTimer: ReturnType<typeof setTimeout> | null = null
-  private arrowTimer: ReturnType<typeof setTimeout> | null = null
   private previousTitle = ""
   private previousDescription: string | null = null
   private readonly title = inject ( Title )
   private readonly meta = inject ( Meta )
   private readonly document = inject ( DOCUMENT )
   private readonly churchList = viewChild<ElementRef<HTMLElement>> ( "churchList" )
+  private readonly pilgrimageMap = viewChild ( PilgrimageMapComponent )
 
   public constructor ( ) {
     // Open the church list at the bottom, where the latest day is.
@@ -151,12 +129,10 @@ export class ThirtyThreeDaysComponent implements OnInit, OnDestroy {
     this.previousDescription = this.meta.getTag ( "name='description'" )?.content ?? null
     this.title.setTitle ( PAGE_TITLE )
     this.meta.updateTag ( { name: "description", content: PAGE_DESCRIPTION } )
-    this.arrowTimer = setTimeout ( ( ) => this.arrowLift.set ( 0 ), 80 )
   }
 
   public ngOnDestroy ( ): void {
     if ( this.copyTimer !== null ) clearTimeout ( this.copyTimer )
-    if ( this.arrowTimer !== null ) clearTimeout ( this.arrowTimer )
     this.lockPage ( false )
     if ( this.previousTitle ) this.title.setTitle ( this.previousTitle )
     if ( this.previousDescription ) {
@@ -174,8 +150,22 @@ export class ThirtyThreeDaysComponent implements OnInit, OnDestroy {
     this.lockPage ( true )
   }
 
+  public selectChurch ( day: number ): void {
+    this.selectedDay.set ( day )
+    const list = this.churchList ( )?.nativeElement
+    const item = list?.querySelector<HTMLElement> ( `#church-${day}` )
+    if ( !list || !item ) return
+    const listRect = list.getBoundingClientRect ( )
+    const itemRect = item.getBoundingClientRect ( )
+    const rawTop = list.scrollTop + ( itemRect.top - listRect.top ) - ( listRect.height - itemRect.height ) / 2
+    const maxTop = Math.max ( 0, list.scrollHeight - list.clientHeight )
+    const top = Math.min ( maxTop, Math.max ( 0, rawTop ) )
+    list.scrollTo ( { top, behavior: "smooth" } )
+  }
+
   public chooseChurch ( day: number ): void {
-    this.arrowDay.set ( day )
+    this.selectedDay.set ( day )
+    this.pilgrimageMap ( )?.panToDay ( day )
     const film = this.filmFor ( day )
     if ( !film?.video && !film?.poster ) return
     this.playing.set ( null )
@@ -226,11 +216,6 @@ export class ThirtyThreeDaysComponent implements OnInit, OnDestroy {
     if ( this.playing ( ) === id ) this.playing.set ( null )
   }
 
-  public arrowPin ( ): ( typeof this.pins )[number] | null {
-    const day = this.arrowDay ( )
-    return this.pins.find ( pin => pin.day === day ) ?? null
-  }
-
   public filmFor ( day: number ): DayFilm | null {
     return DAY_FILMS.find ( film => film.day === day ) ?? null
   }
@@ -277,8 +262,8 @@ export class ThirtyThreeDaysComponent implements OnInit, OnDestroy {
   }
 
   private startingDay ( ): number | null {
-    const today = this.pins.find ( pin => pin.day === this.status.day )
-    return today?.day ?? this.pins[ 0 ]?.day ?? null
+    const today = this.churches.find ( church => church.day === this.status.day )
+    return today?.day ?? this.churches.at ( -1 )?.day ?? null
   }
 
   private lockPage ( locked: boolean ): void {

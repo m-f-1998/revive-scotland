@@ -170,7 +170,8 @@ await app.register ( helmet, {
         "https://lh3.googleusercontent.com",
         "https://googletagmanager.com",
         "https://\*.r2.cloudflarestorage.com",
-        "https://img.youtube.com"
+        "https://img.youtube.com",
+        "https://server.arcgisonline.com"
       ],
       connectSrc: [
         "'self'",
