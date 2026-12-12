@@ -147,6 +147,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Stirling",
     lat: 56.1316,
     lng: -3.9597
+  },
+  {
+    day: 15,
+    name: "St Albert's Chaplaincy",
+    place: "Edinburgh",
+    lat: 55.9433,
+    lng: -3.1904
   }
 ]
 
@@ -277,6 +284,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at St Margaret's Church in Stirling. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-14.jpg",
     video: "33-days/day-14.mp4"
+  },
+  {
+    day: 15,
+    title: "St Albert's Chaplaincy",
+    place: "Edinburgh",
+    note: "Today we pray at St Albert's Chaplaincy in Edinburgh. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-15.jpg",
+    video: "33-days/day-15.mp4"
   }
 ]
 
@@ -385,6 +400,16 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     day: 14,
     invitation: "Pray today's consecration prayers with us.",
     url: "https://www.catholiccompany.com/pages/total-consecration-day-fourteen",
+    label: "Prayers",
+    alternateLabel: null,
+    alternateUrl: null,
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 15,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-fifteen",
     label: "Prayers",
     alternateLabel: null,
     alternateUrl: null,
