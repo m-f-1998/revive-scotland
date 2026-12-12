@@ -140,6 +140,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Birmingham",
     lat: 52.5284,
     lng: -1.8362
+  },
+  {
+    day: 14,
+    name: "St Margaret's Church",
+    place: "Stirling",
+    lat: 56.1316,
+    lng: -3.9597
   }
 ]
 
@@ -262,6 +269,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at Erdington Abbey in Birmingham. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-13.jpg",
     video: "33-days/day-13.mp4"
+  },
+  {
+    day: 14,
+    title: "St Margaret's Church",
+    place: "Stirling",
+    note: "Today we pray at St Margaret's Church in Stirling. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-14.jpg",
+    video: "33-days/day-14.mp4"
   }
 ]
 
@@ -360,6 +375,16 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     day: 13,
     invitation: "Pray today's consecration prayers with us.",
     url: "https://www.catholiccompany.com/pages/total-consecration-day-thirteen",
+    label: "Prayers",
+    alternateLabel: null,
+    alternateUrl: null,
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 14,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-fourteen",
     label: "Prayers",
     alternateLabel: null,
     alternateUrl: null,
