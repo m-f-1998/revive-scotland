@@ -154,6 +154,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Edinburgh",
     lat: 55.9433,
     lng: -3.1904
+  },
+  {
+    day: 16,
+    name: "The Immaculate Conception",
+    place: "Jedburgh",
+    lat: 55.4819,
+    lng: -2.5510
   }
 ]
 
@@ -292,6 +299,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at St Albert's Chaplaincy in Edinburgh. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-15.jpg",
     video: "33-days/day-15.mp4"
+  },
+  {
+    day: 16,
+    title: "The Immaculate Conception",
+    place: "Jedburgh",
+    note: "Today we pray at the Immaculate Conception in Jedburgh. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-16.jpg",
+    video: "33-days/day-16.mp4"
   }
 ]
 
@@ -410,6 +425,16 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     day: 15,
     invitation: "Pray today's consecration prayers with us.",
     url: "https://www.catholiccompany.com/pages/total-consecration-day-fifteen",
+    label: "Prayers",
+    alternateLabel: null,
+    alternateUrl: null,
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 16,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-sixteen",
     label: "Prayers",
     alternateLabel: null,
     alternateUrl: null,
