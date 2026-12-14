@@ -159,6 +159,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     day: 16,
     name: "The Immaculate Conception",
     place: "Jedburgh",
+    lat: 55.4819,
+    lng: -2.5510
+  },
+  {
+    day: 17,
+    name: "St Peter's",
+    place: "Partick, Glasgow",
     lat: 55.8725,
     lng: -4.3016
   }
