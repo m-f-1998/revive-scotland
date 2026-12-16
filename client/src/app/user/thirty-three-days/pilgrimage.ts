@@ -168,6 +168,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Partick, Glasgow",
     lat: 55.8725,
     lng: -4.3016
+  },
+  {
+    day: 18,
+    name: "St Andrew's Catholic Church",
+    place: "Bearsden",
+    lat: 55.9202,
+    lng: -4.3319
   }
 ]
 
@@ -322,6 +329,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at St Peter's in Partick, Glasgow. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-17.jpg",
     video: "33-days/day-17.mp4"
+  },
+  {
+    day: 18,
+    title: "St Andrew's Catholic Church",
+    place: "Bearsden",
+    note: "Today we pray at St Andrew's Catholic Church in Bearsden. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-18.jpg",
+    video: "33-days/day-18.mp4"
   }
 ]
 
@@ -460,6 +475,16 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     day: 17,
     invitation: "Pray today's consecration prayers with us.",
     url: "https://www.catholiccompany.com/pages/total-consecration-day-seventeen",
+    label: "Prayers",
+    alternateLabel: null,
+    alternateUrl: null,
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 18,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-eighteen",
     label: "Prayers",
     alternateLabel: null,
     alternateUrl: null,
