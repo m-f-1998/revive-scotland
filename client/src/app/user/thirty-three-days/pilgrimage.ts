@@ -175,6 +175,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Bearsden",
     lat: 55.9202,
     lng: -4.3319
+  },
+  {
+    day: 19,
+    name: "St Joseph's Catholic Church",
+    place: "Kilmarnock",
+    lat: 55.6134,
+    lng: -4.4970
   }
 ]
 
@@ -337,6 +344,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at St Andrew's Catholic Church in Bearsden. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-18.jpg",
     video: "33-days/day-18.mp4"
+  },
+  {
+    day: 19,
+    title: "St Joseph's Catholic Church",
+    place: "Kilmarnock",
+    note: "Today we pray at St Joseph's Catholic Church in Kilmarnock. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-19.jpg",
+    video: "33-days/day-19.mp4"
   }
 ]
 
@@ -485,6 +500,16 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     day: 18,
     invitation: "Pray today's consecration prayers with us.",
     url: "https://www.catholiccompany.com/pages/total-consecration-day-eighteen",
+    label: "Prayers",
+    alternateLabel: null,
+    alternateUrl: null,
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 19,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-nineteen",
     label: "Prayers",
     alternateLabel: null,
     alternateUrl: null,
