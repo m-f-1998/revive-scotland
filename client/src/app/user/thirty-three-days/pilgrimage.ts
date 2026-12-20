@@ -196,6 +196,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Glasgow",
     lat: 55.8743,
     lng: -4.2865
+  },
+  {
+    day: 22,
+    name: "St Mary's Cathedral",
+    place: "Aberdeen",
+    lat: 57.1454,
+    lng: -2.1064
   }
 ]
 
@@ -382,6 +389,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at the Glasgow University Catholic Chaplaincy. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-21.jpg",
     video: "33-days/day-21.mp4"
+  },
+  {
+    day: 22,
+    title: "St Mary's Cathedral",
+    place: "Aberdeen",
+    note: "Today we pray at St Mary's Cathedral in Aberdeen. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-22.jpg",
+    video: "33-days/day-22.mp4"
   }
 ]
 
@@ -560,6 +575,16 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     day: 21,
     invitation: "Pray today's consecration prayers with us.",
     url: "https://www.catholiccompany.com/pages/total-consecration-day-twenty-one",
+    label: "Prayers",
+    alternateLabel: null,
+    alternateUrl: null,
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 22,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-twenty-two",
     label: "Prayers",
     alternateLabel: null,
     alternateUrl: null,
