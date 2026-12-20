@@ -189,6 +189,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Cupar, Fife",
     lat: 56.3165,
     lng: -3.0161
+  },
+  {
+    day: 21,
+    name: "Glasgow University Catholic Chaplaincy",
+    place: "Glasgow",
+    lat: 55.8743,
+    lng: -4.2865
   }
 ]
 
@@ -367,6 +374,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at St Columba's in Cupar, Fife. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-20.jpg",
     video: "33-days/day-20.mp4"
+  },
+  {
+    day: 21,
+    title: "Glasgow University Chaplaincy",
+    place: "Glasgow",
+    note: "Today we pray at the Glasgow University Catholic Chaplaincy. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-21.jpg",
+    video: "33-days/day-21.mp4"
   }
 ]
 
@@ -535,6 +550,16 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     day: 20,
     invitation: "Pray today's consecration prayers with us.",
     url: "https://www.catholiccompany.com/pages/total-consecration-day-twenty",
+    label: "Prayers",
+    alternateLabel: null,
+    alternateUrl: null,
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 21,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-twenty-one",
     label: "Prayers",
     alternateLabel: null,
     alternateUrl: null,
