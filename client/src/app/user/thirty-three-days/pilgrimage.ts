@@ -203,6 +203,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Aberdeen",
     lat: 57.1454,
     lng: -2.1064
+  },
+  {
+    day: 23,
+    name: "St Cuthbert's Church",
+    place: "Monkton, Ayrshire",
+    lat: 55.5153,
+    lng: -4.6020
   }
 ]
 
@@ -397,6 +404,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at St Mary's Cathedral in Aberdeen. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-22.jpg",
     video: "33-days/day-22.mp4"
+  },
+  {
+    day: 23,
+    title: "St Cuthbert's Church",
+    place: "Monkton, Ayrshire",
+    note: "Today we pray at St Cuthbert's in Monkton, Ayrshire, where tradition says Our Lady and St Andrew appeared to William Wallace. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-23.jpg",
+    video: "33-days/day-23.mp4"
   }
 ]
 
@@ -585,6 +600,16 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     day: 22,
     invitation: "Pray today's consecration prayers with us.",
     url: "https://www.catholiccompany.com/pages/total-consecration-day-twenty-two",
+    label: "Prayers",
+    alternateLabel: null,
+    alternateUrl: null,
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 23,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-twenty-three",
     label: "Prayers",
     alternateLabel: null,
     alternateUrl: null,
