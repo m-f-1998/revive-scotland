@@ -217,6 +217,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Inverurie",
     lat: 57.2897,
     lng: -2.3868
+  },
+  {
+    day: 25,
+    name: "St Margaret and the Sacred Heart",
+    place: "Lerwick, Shetland",
+    lat: 60.1555,
+    lng: -1.1491
   }
 ]
 
@@ -427,6 +434,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at the Immaculate Conception in Inverurie. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-24.jpg",
     video: "33-days/day-24.mp4"
+  },
+  {
+    day: 25,
+    title: "St Margaret and the Sacred Heart",
+    place: "Lerwick, Shetland",
+    note: "Today we pray at St Margaret and the Sacred Heart in Lerwick, Shetland. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-25.jpg",
+    video: "33-days/day-25.mp4"
   }
 ]
 
@@ -635,6 +650,16 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     day: 24,
     invitation: "Pray today's consecration prayers with us.",
     url: "https://www.catholiccompany.com/pages/total-consecration-day-twenty-four",
+    label: "Prayers",
+    alternateLabel: null,
+    alternateUrl: null,
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 25,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-twenty-five",
     label: "Prayers",
     alternateLabel: null,
     alternateUrl: null,
