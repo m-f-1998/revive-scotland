@@ -231,6 +231,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Elgin",
     lat: 57.6477,
     lng: -3.3094
+  },
+  {
+    day: 27,
+    name: "Bishop Hugh's House Chapel",
+    place: "Aberdeen",
+    lat: 57.1691,
+    lng: -2.1021
   }
 ]
 
@@ -457,6 +464,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at Greyfriars Convent in Elgin. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-26.jpg",
     video: "33-days/day-26.mp4"
+  },
+  {
+    day: 27,
+    title: "Bishop Hugh's House Chapel",
+    place: "Aberdeen",
+    note: "Today we pray at Bishop Hugh's house chapel in Aberdeen. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-27.jpg",
+    video: "33-days/day-27.mp4"
   }
 ]
 
@@ -685,6 +700,16 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     day: 26,
     invitation: "Pray today's consecration prayers with us.",
     url: "https://www.catholiccompany.com/pages/total-consecration-day-twenty-six",
+    label: "Prayers",
+    alternateLabel: null,
+    alternateUrl: null,
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 27,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-twenty-seven",
     label: "Prayers",
     alternateLabel: null,
     alternateUrl: null,
