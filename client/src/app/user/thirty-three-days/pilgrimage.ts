@@ -224,6 +224,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Lerwick, Shetland",
     lat: 60.1555,
     lng: -1.1491
+  },
+  {
+    day: 26,
+    name: "Greyfriars Convent",
+    place: "Elgin",
+    lat: 57.6477,
+    lng: -3.3094
   }
 ]
 
@@ -442,6 +449,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at St Margaret and the Sacred Heart in Lerwick, Shetland. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-25.jpg",
     video: "33-days/day-25.mp4"
+  },
+  {
+    day: 26,
+    title: "Greyfriars Convent",
+    place: "Elgin",
+    note: "Today we pray at Greyfriars Convent in Elgin. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-26.jpg",
+    video: "33-days/day-26.mp4"
   }
 ]
 
@@ -660,6 +675,16 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     day: 25,
     invitation: "Pray today's consecration prayers with us.",
     url: "https://www.catholiccompany.com/pages/total-consecration-day-twenty-five",
+    label: "Prayers",
+    alternateLabel: null,
+    alternateUrl: null,
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 26,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-twenty-six",
     label: "Prayers",
     alternateLabel: null,
     alternateUrl: null,
