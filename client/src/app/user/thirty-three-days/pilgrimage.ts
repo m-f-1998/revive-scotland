@@ -238,6 +238,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Aberdeen",
     lat: 57.1691,
     lng: -2.1021
+  },
+  {
+    day: 28,
+    name: "Our Lady and St Andrew's Catholic Church",
+    place: "Galashiels",
+    lat: 55.6177,
+    lng: -2.8069
   }
 ]
 
@@ -472,6 +479,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at Bishop Hugh's house chapel in Aberdeen. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-27.jpg",
     video: "33-days/day-27.mp4"
+  },
+  {
+    day: 28,
+    title: "Our Lady and St Andrew's Catholic Church",
+    place: "Galashiels",
+    note: "Today we pray at Our Lady and St Andrew's in Galashiels. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-28.jpg",
+    video: "33-days/day-28.mp4"
   }
 ]
 
@@ -710,6 +725,16 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     day: 27,
     invitation: "Pray today's consecration prayers with us.",
     url: "https://www.catholiccompany.com/pages/total-consecration-day-twenty-seven",
+    label: "Prayers",
+    alternateLabel: null,
+    alternateUrl: null,
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 28,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-twenty-eight",
     label: "Prayers",
     alternateLabel: null,
     alternateUrl: null,
