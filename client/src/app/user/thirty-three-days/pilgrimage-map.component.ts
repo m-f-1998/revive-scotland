@@ -43,7 +43,7 @@ export class PilgrimageMapComponent implements OnDestroy {
   public readonly selectChurch = output<number> ( )
   public readonly watchChurch = output<number> ( )
 
-  public readonly activeScope: WritableSignal<MapScope> = signal ( "scotland" )
+  public readonly activeScope: WritableSignal<MapScope> = signal ( "focus" )
   public readonly locatedChurches = computed ( ( ): LocatedChurch[] =>
     this.churches ( ).filter (
       ( church ): church is LocatedChurch => church.lat !== null && church.lng !== null
@@ -156,8 +156,9 @@ export class PilgrimageMapComponent implements OnDestroy {
     }
 
     const initialChurch = this.selectedChurch ( )
-    if ( initialChurch && !isInScotland ( initialChurch.lat, initialChurch.lng ) ) {
-      this.fitScope ( isInUk ( initialChurch.lat, initialChurch.lng ) ? "uk" : "all" )
+    if ( initialChurch ) {
+      this.activeScope.set ( "focus" )
+      map.setView ( [ initialChurch.lat, initialChurch.lng ], 9 )
     } else {
       this.fitScope ( "scotland" )
     }
