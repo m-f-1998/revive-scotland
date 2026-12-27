@@ -245,6 +245,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Galashiels",
     lat: 55.6177,
     lng: -2.8069
+  },
+  {
+    day: 29,
+    name: "St Mary's Catholic Church",
+    place: "Stirling",
+    lat: 56.1235,
+    lng: -3.9424
   }
 ]
 
@@ -487,6 +494,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at Our Lady and St Andrew's in Galashiels. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-28.jpg",
     video: "33-days/day-28.mp4"
+  },
+  {
+    day: 29,
+    title: "St Mary's Catholic Church",
+    place: "Stirling",
+    note: "Today we pray at St Mary's Catholic Church in Stirling. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-29.jpg",
+    video: "33-days/day-29.mp4"
   }
 ]
 
@@ -735,6 +750,16 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     day: 28,
     invitation: "Pray today's consecration prayers with us.",
     url: "https://www.catholiccompany.com/pages/total-consecration-day-twenty-eight",
+    label: "Prayers",
+    alternateLabel: null,
+    alternateUrl: null,
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 29,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-twenty-nine",
     label: "Prayers",
     alternateLabel: null,
     alternateUrl: null,
