@@ -252,6 +252,20 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Stirling",
     lat: 56.1235,
     lng: -3.9424
+  },
+  {
+    day: 30,
+    name: "St Aloysius' Church",
+    place: "Garnethill, Glasgow",
+    lat: 55.8665,
+    lng: -4.2618
+  },
+  {
+    day: 31,
+    name: "St Augustine's Church",
+    place: "Coatbridge",
+    lat: 55.8589,
+    lng: -4.0364
   }
 ]
 
@@ -502,6 +516,22 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at St Mary's Catholic Church in Stirling. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-29.jpg",
     video: "33-days/day-29.mp4"
+  },
+  {
+    day: 30,
+    title: "St Aloysius' Church",
+    place: "Garnethill, Glasgow",
+    note: "Today we pray at St Aloysius' in Garnethill, Glasgow, home to the Jesuits. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-30.jpg",
+    video: "33-days/day-30.mp4"
+  },
+  {
+    day: 31,
+    title: "St Augustine's Church",
+    place: "Coatbridge",
+    note: "Today we pray at St Augustine's Church in Coatbridge. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-31.jpg",
+    video: "33-days/day-31.mp4"
   }
 ]
 
@@ -760,6 +790,26 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     day: 29,
     invitation: "Pray today's consecration prayers with us.",
     url: "https://www.catholiccompany.com/pages/total-consecration-day-twenty-nine",
+    label: "Prayers",
+    alternateLabel: null,
+    alternateUrl: null,
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 30,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-thirty",
+    label: "Prayers",
+    alternateLabel: null,
+    alternateUrl: null,
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 31,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-thirty-one",
     label: "Prayers",
     alternateLabel: null,
     alternateUrl: null,
