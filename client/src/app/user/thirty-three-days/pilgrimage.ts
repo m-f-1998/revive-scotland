@@ -266,6 +266,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Coatbridge",
     lat: 55.8589,
     lng: -4.0364
+  },
+  {
+    day: 32,
+    name: "St Vincent de Paul Church",
+    place: "Tain",
+    lat: 57.8052,
+    lng: -4.0604
   }
 ]
 
@@ -532,6 +539,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at St Augustine's Church in Coatbridge. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-31.jpg",
     video: "33-days/day-31.mp4"
+  },
+  {
+    day: 32,
+    title: "St Vincent de Paul Church",
+    place: "Tain",
+    note: "Today we pray at St Vincent de Paul Church in Tain. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-32.jpg",
+    video: "33-days/day-32.mp4"
   }
 ]
 
@@ -810,6 +825,16 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     day: 31,
     invitation: "Pray today's consecration prayers with us.",
     url: "https://www.catholiccompany.com/pages/total-consecration-day-thirty-one",
+    label: "Prayers",
+    alternateLabel: null,
+    alternateUrl: null,
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 32,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-thirty-two",
     label: "Prayers",
     alternateLabel: null,
     alternateUrl: null,
