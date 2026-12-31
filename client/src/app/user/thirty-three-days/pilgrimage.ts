@@ -273,6 +273,13 @@ export const CHURCHES: readonly PilgrimageChurch[] = [
     place: "Tain",
     lat: 57.8052,
     lng: -4.0604
+  },
+  {
+    day: 33,
+    name: "Pluscarden Abbey",
+    place: "Pluscarden, Moray",
+    lat: 57.6003,
+    lng: -3.4372
   }
 ]
 
@@ -547,6 +554,14 @@ export const DAY_FILMS: readonly DayFilm[] = [
     note: "Today we pray at St Vincent de Paul Church in Tain. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
     poster: "33-days/day-32.jpg",
     video: "33-days/day-32.mp4"
+  },
+  {
+    day: 33,
+    title: "Pluscarden Abbey",
+    place: "Pluscarden, Moray",
+    note: "Today we pray at Pluscarden Abbey in Moray, a fitting place to end our thirty-three day journey. Watch the film, consecrate yourself, and pray the Rosary wherever you are.",
+    poster: "33-days/day-33.jpg",
+    video: "33-days/day-33.mp4"
   }
 ]
 
@@ -835,6 +850,16 @@ export const DAY_PRAYERS: readonly DayPrayers[] = [
     day: 32,
     invitation: "Pray today's consecration prayers with us.",
     url: "https://www.catholiccompany.com/pages/total-consecration-day-thirty-two",
+    label: "Prayers",
+    alternateLabel: null,
+    alternateUrl: null,
+    image: null,
+    imageAlt: null
+  },
+  {
+    day: 33,
+    invitation: "Pray today's consecration prayers with us.",
+    url: "https://www.catholiccompany.com/pages/total-consecration-day-thirty-three",
     label: "Prayers",
     alternateLabel: null,
     alternateUrl: null,
