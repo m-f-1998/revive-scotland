@@ -49,6 +49,8 @@
         <p class="text-sm uppercase tracking-wider opacity-80 mb-8">{{ range }}</p>
         @if (todayPrayers; as prayers) {
           <p class="text-serif text-primary-light text-lg mb-3">{{ prayers.invitation }}</p>
+        } @else {
+          <p class="text-serif text-primary-light text-lg mb-3">Make your Act of Consecration today, the Solemnity of Mary, Mother of God.</p>
         }
         <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           @if (todayPrayers; as prayers) {
@@ -56,6 +58,8 @@
             @if (prayers.alternateUrl) {
               <a [href]="prayers.alternateUrl" target="_blank" rel="noopener noreferrer" class="btn-info rounded-full px-6 py-3 sm:py-2.5 text-center">{{ prayers.alternateLabel }}</a>
             }
+          } @else {
+            <a [href]="actOfConsecrationUrl" target="_blank" rel="noopener noreferrer" class="btn-primary rounded-full px-6 py-3 sm:py-2.5 text-center">Act of Consecration</a>
           }
           <a [href]="instagramUrl" target="_blank" rel="noopener noreferrer" class="btn-outline-light rounded-full px-6 py-3 sm:py-2.5 text-center">
             <app-icon icon="instagram" />
@@ -88,17 +92,19 @@
   <section class="bg-stone-50 dark:bg-slate-800">
     <div class="max-w-screen-xl mx-auto px-5 sm:px-6 py-12 lg:py-20">
       <div class="max-w-3xl">
-        <p class="text-serif text-primary mb-2">From Sunday 29 November</p>
-        <h2 class="uppercase tracking-wider mb-6">Come and pray</h2>
+        <p class="text-serif text-primary mb-2">With grateful hearts</p>
+        <h2 class="uppercase tracking-wider mb-6">Thank you</h2>
         <div class="space-y-4 text-base leading-relaxed">
           <p>
-            This consecration has touched many hearts. This year we are doing it again, from Sunday 29 November: through our Facebook and Instagram channels, and alongside a pilgrimage to pray for the renewal of the Catholic faith in Scotland.
+            Thank you to everyone who prayed with us over the thirty-three days, from Sunday 29 November to New Year's Day. Church by church, we asked Our Lady, Queen of Scotland, to pray for the renewal of the Catholic faith in Scotland.
           </p>
           <p>
-            Please consider renewing your consecration to Mary with us.
+            Today, the Solemnity of Mary, Mother of God, is Consecration Day. If you have followed the thirty-three days, make your
+            <a [href]="actOfConsecrationUrl" target="_blank" rel="noopener noreferrer" class="underline">Act of Consecration</a>
+            today, after Communion if you can, and sign it, as St Louis de Montfort teaches.
           </p>
           <p>
-            Each day we visit a different Catholic church in Scotland. We pray the Rosary there, and offer our prayers for the renewal and revival of faith in our nation. The pilgrimage is for anyone with a love for Scotland. You do not have to travel. Pray where you are, and Scotland is gathered in one act of prayer.
+            Each day we visited a different Catholic church in Scotland. We prayed the Rosary there, and offered our prayers for the renewal and revival of faith in our nation. The pilgrimage was for anyone with a love for Scotland. You did not have to travel. You prayed where you were, and Scotland was gathered in one act of prayer.
           </p>
         </div>
       </div>
@@ -191,6 +197,21 @@
                 </button>
               </li>
             }
+            <li>
+              <button
+                type="button"
+                class="flex items-center gap-4 w-full text-left rounded-2xl p-3 border border-transparent transition-colors hover:bg-white dark:hover:bg-slate-900"
+                (click)="chooseNewYear()"
+              >
+                <span class="shrink-0 w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+                  <app-icon icon="play-circle" />
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-base font-semibold mb-0.5">Thank you · New Year</span>
+                  <span class="block text-sm text-muted mb-0">Solemnity of Mary, Mother of God</span>
+                </span>
+              </button>
+            </li>
           </ol>
         </div>
       }
