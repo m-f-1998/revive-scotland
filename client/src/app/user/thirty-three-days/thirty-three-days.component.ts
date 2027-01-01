@@ -6,6 +6,7 @@ import type { SolidIcon } from "@app/icon/icon.registry"
 import { FooterComponent } from "../components/footer/footer.component"
 import { NavbarComponent } from "../components/navbar/navbar.component"
 import {
+  ACT_OF_CONSECRATION_URL,
   CHURCHES,
   DAILY_STEPS,
   DAY_FILMS,
@@ -15,6 +16,8 @@ import {
   INTENTIONS,
   INTRO_POSTER,
   INTRO_VIDEO,
+  NEW_YEAR_POSTER,
+  NEW_YEAR_VIDEO,
   PILGRIMAGE_RANGE,
   pilgrimageStatus,
   STORIES,
@@ -64,8 +67,11 @@ export class ThirtyThreeDaysComponent implements OnInit, OnDestroy {
   public readonly churches = CHURCHES
   public readonly introVideo = INTRO_VIDEO
   public readonly introPoster = INTRO_POSTER
+  public readonly newYearVideo = NEW_YEAR_VIDEO
+  public readonly newYearPoster = NEW_YEAR_POSTER
+  public readonly actOfConsecrationUrl = ACT_OF_CONSECRATION_URL
   public readonly selectedDay: WritableSignal<number | null> = signal ( this.startingDay ( ) )
-  public readonly filmModal: WritableSignal<"intro" | number | null> = signal ( null )
+  public readonly filmModal: WritableSignal<"intro" | "new-year" | number | null> = signal ( null )
   public readonly playing: WritableSignal<string | null> = signal ( null )
   public readonly facebookUrl = FACEBOOK_URL
   public readonly instagramUrl = INSTAGRAM_URL
@@ -150,6 +156,12 @@ export class ThirtyThreeDaysComponent implements OnInit, OnDestroy {
     this.lockPage ( true )
   }
 
+  public chooseNewYear ( ): void {
+    this.playing.set ( null )
+    this.filmModal.set ( "new-year" )
+    this.lockPage ( true )
+  }
+
   public selectChurch ( day: number ): void {
     this.selectedDay.set ( day )
     const list = this.churchList ( )?.nativeElement
@@ -190,6 +202,16 @@ export class ThirtyThreeDaysComponent implements OnInit, OnDestroy {
         place: null,
         poster: this.introPoster,
         video: this.introVideo
+      }
+    }
+    if ( which === "new-year" ) {
+      return {
+        id: "new-year",
+        kicker: "New Year",
+        title: "Thank you",
+        place: "Solemnity of Mary, Mother of God",
+        poster: this.newYearPoster,
+        video: this.newYearVideo
       }
     }
     const film = this.filmFor ( which )

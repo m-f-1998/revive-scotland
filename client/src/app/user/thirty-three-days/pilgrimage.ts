@@ -26,6 +26,15 @@ export const INTRO_VIDEO: string | null = "33-days/introduction.mp4"
 /** Still shown until the introduction film plays. assets/img/33-days/introduction-poster.jpg */
 export const INTRO_POSTER = "33-days/introduction-poster.jpg"
 
+/** Thank-you film for New Year's Day, the Solemnity of Mary. assets/img/33-days/new-year.mp4 */
+export const NEW_YEAR_VIDEO = "33-days/new-year.mp4"
+
+/** Still shown until the thank-you film plays. assets/img/33-days/new-year.jpg */
+export const NEW_YEAR_POSTER = "33-days/new-year.jpg"
+
+/** St Louis de Montfort's Act of Consecration, prayed on Consecration Day after day 33. */
+export const ACT_OF_CONSECRATION_URL = "https://www.catholiccompany.com/pages/act-of-consecration-prayer-st-louis-de-montfort"
+
 export interface PilgrimageStory {
   name: string
   /** Written testimony. Null when the piece is only a picture or a film. */
